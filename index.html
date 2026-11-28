@@ -1798,7 +1798,7 @@ fragmentShader:[
 cgGroup.add(starMesh);
 /* Portrait framing uses a wider FOV; keep the final star size below
    the text-safe area while preserving the same camera arrival point. */
-function fitStar(){var s=portrait?0.95:1;cgGroup.scale.set(s,s,1);}
+function fitStar(){var s=portrait?1.15:1;cgGroup.scale.set(s,s,1);}
 fitStar();
 scene.add(cgGroup);
 
