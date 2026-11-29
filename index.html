@@ -3,1979 +3,218 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#07111f" />
 <link rel="icon" href="data:," />
-<title>长庚智能 — 企业 AI 落地服务（FDE）｜徐州长庚智能科技有限公司</title>
-<meta name="description" content="长庚智能为中小企业提供 AI 落地服务：工程师驻场贴着业务干活，先从一个场景做起，2–4 周见效。企业知识问答、外贸询盘与单据处理、行业情报雷达，先试点、后扩展。" />
+<title>长庚智能｜面向中小企业，让 AI 进入业务流程</title>
+<meta name="description" content="长庚智能面向中小企业提供 AI 咨询、定制开发、系统集成、部署运维与持续优化，让 AI 真正进入中小企业的业务流程。" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="长庚智能 — 企业 AI 落地服务（FDE）" />
-<meta property="og:description" content="不卖软件，就解决你最耗人的那一个环节。工程师驻场，先从一个场景做起，2–4 周见效。" />
+<meta property="og:title" content="长庚智能｜面向中小企业，让 AI 进入业务流程" />
+<meta property="og:description" content="面向中小企业，从业务诊断到 AI 系统交付，提供 AI 咨询、定制开发、系统集成、部署运维与持续优化。" />
 <meta property="og:image" content="https://raw.githubusercontent.com/changgeng-zhineng/changgeng-site/main/images/radar.webp" />
-<script>document.documentElement.className += " js";</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+<script src="inquiry-parser.js"></script>
+<script>document.documentElement.classList.add("js");</script>
 <style>
-:root{
-color-scheme:dark;
---bg:#04061a;
---bg-2:#060a1e;
---surface:#0a0e20;
---surface-2:#111830;
---ink:#f4f2ec;
---ink-2:#a6abb3;
---ink-3:#686e77;
---line:rgba(255,255,255,.09);
---line-2:rgba(255,255,255,.18);
---gold:#d3ab55;
---gold-2:#ecd28a;
---gold-deep:#a37f2c;
---gold-ink:#181106;
---serif:"Noto Serif SC","Songti SC","SimSun",serif;
---sans:"Inter","Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
---mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(180deg,#060a26 0%,#04061a 46%,#02040f 100%);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-main,footer,header{position:relative;z-index:1}
-img,svg{display:block;max-width:100%}
-a{color:var(--gold-2)}
-button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:2.75rem}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-h1,h2,h3{margin:0;line-height:1.3}
-h2{font-size:clamp(29px,4.4vw,44px);font-weight:900;letter-spacing:.01em;line-height:1.28}
-h3{font-size:19px;font-weight:700}
-p{margin:0}
-.sec{padding:112px 0;position:relative}
-.sec-head{max-width:700px;margin-bottom:56px}
-.sec-head p{color:var(--ink-2);margin-top:16px;font-size:16.5px}
-.label{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.32em;color:var(--gold);margin-bottom:20px;text-transform:uppercase}
-.label::before{content:"";width:28px;height:1px;background:var(--gold);opacity:.7}
-/* reveal on scroll */
-.js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
-.js [data-reveal].vis{opacity:1;transform:none}
-/* ---------- nav ---------- */
-.nav{position:sticky;top:0;z-index:60;background:rgba(4,6,20,.68);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
-.nav.scrolled{background:rgba(4,6,20,.88);border-bottom-color:var(--line)}
-.nav-in{display:flex;align-items:center;gap:18px;height:68px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex-shrink:0}
-.brand-mark{width:36px;height:36px;border-radius:10px;border:1px solid rgba(211,171,85,.45);display:grid;place-items:center;flex-shrink:0;background:rgba(211,171,85,.05)}
-.brand-name{font-weight:900;font-size:18.5px;line-height:1.15;letter-spacing:.05em}
-.brand-sub{font-family:var(--mono);font-size:9px;letter-spacing:.26em;color:var(--ink-3);line-height:1.3}
-.nav-links{display:flex;gap:2px;margin-left:auto}
-.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 13px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;transition:color .2s}
-.nav-links a:hover{color:#fff}
-.nav-cta{display:inline-flex;align-items:center;background:linear-gradient(135deg,var(--gold-2),var(--gold) 60%,var(--gold-deep));color:var(--gold-ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:0 20px;border-radius:999px;min-height:42px;white-space:nowrap;transition:transform .2s,box-shadow .2s}
-.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(211,171,85,.28)}
-.preview-tag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--gold-2);border:1px solid rgba(211,171,85,.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line-2);border-radius:10px;background:transparent;cursor:pointer;place-items:center}
-.burger svg{margin:auto}
-.mnav{display:none;border-top:1px solid var(--line);padding:10px 24px 18px;background:rgba(4,6,20,.94)}
-.mnav a{display:block;color:var(--ink);text-decoration:none;font-size:16px;font-weight:500;padding:13px 2px;border-bottom:1px solid var(--line)}
-.mnav a:last-child{border-bottom:none}
-header.open .mnav{display:block}
-@media (max-width:960px){.nav-links,.nav .nav-cta{display:none}.burger{display:grid}}
-@media (max-width:480px){.preview-tag{display:none}.brand-sub{display:none}}
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;font-size:15.5px;padding:0 28px;min-height:52px;border-radius:999px;border:1px solid transparent;cursor:pointer;font-family:var(--sans);transition:transform .25s,box-shadow .25s,border-color .25s,color .25s,background .25s}
-.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold) 60%,var(--gold-deep));color:var(--gold-ink)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(211,171,85,.3)}
-.btn-line{background:transparent;color:var(--ink);border-color:var(--line-2)}
-.btn-line:hover{border-color:var(--gold);color:var(--gold-2);transform:translateY(-2px)}
-.btn .arr{transition:transform .25s}
-.btn:hover .arr{transform:translateX(3px)}
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(880px 480px at 50% -8%,rgba(211,171,85,.09),transparent 62%)}
-.hero-in{position:relative;padding:118px 0 0;text-align:center}
-.hero .label{justify-content:center}
-.hero .label::after{content:"";width:28px;height:1px;background:var(--gold);opacity:.7}
-.hero h1{font-family:var(--serif);font-size:clamp(40px,6.8vw,74px);font-weight:900;line-height:1.22;letter-spacing:.02em;color:#fff}
-.hero h1 .gold{color:var(--gold-2)}
-.hero-lede{margin:26px auto 0;font-size:17.5px;color:var(--ink-2);max-width:37em}
-.hero-lede strong{color:#fff;font-weight:700}
-.hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:38px}
-.hero-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 56px;margin-top:52px}
-.hero-facts div{font-size:13.5px;color:var(--ink-3);text-align:center}
-.hero-facts b{display:block;font-family:var(--serif);font-size:27px;color:#fff;font-weight:900;line-height:1.3}
-.hero-facts b em{font-style:normal;color:var(--gold-2);font-size:19px;margin-left:2px}
-/* FDE loop panel */
-.loop{max-width:1040px;margin:76px auto 0;text-align:left;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));backdrop-filter:blur(10px);overflow:hidden}
-.loop-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;padding:24px 30px 4px}
-.loop-head h3{font-size:17px;color:#fff}
-.loop-head span{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-3)}
-.loop-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 14px 8px}
-.loop-step{padding:18px 16px 20px}
-.loop-step + .loop-step{border-left:1px solid var(--line)}
-.loop-n{font-family:var(--serif);font-size:21px;font-weight:900;color:var(--gold);line-height:1}
-.loop-step b{color:#fff;font-size:15.5px;display:block;margin:10px 0 4px}
-.loop-step span{font-size:13.5px;color:var(--ink-2);line-height:1.65;display:block}
-.loop-foot{border-top:1px solid var(--line);padding:15px 30px;font-size:13.5px;color:var(--gold-2);background:rgba(211,171,85,.05);text-align:center}
-@media (max-width:900px){
-.hero-in{padding:76px 0 0}
-.loop-grid{grid-template-columns:1fr;padding:6px 22px 10px}
-.loop-step{padding:16px 0;border-top:1px solid var(--line)}
-.loop-step:first-child{border-top:none}
-.loop-step + .loop-step{border-left:none}
-.loop-head{padding:22px 22px 2px}
-.loop-foot{padding:14px 22px}
-}
-/* ---------- principles strip ---------- */
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.strip-in{display:grid;grid-template-columns:repeat(4,1fr)}
-.strip-item{padding:30px 26px;border-left:1px solid var(--line)}
-.strip-item:first-child{border-left:none;padding-left:0}
-.strip-item .n{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.2em}
-.strip-item b{font-size:16px;display:block;color:#fff;margin:6px 0 4px}
-.strip-item span{font-size:13.5px;color:var(--ink-2);line-height:1.65;display:block}
-@media (max-width:900px){.strip-in{grid-template-columns:1fr 1fr}.strip-item{border-top:1px solid var(--line)}.strip-item:nth-child(-n+2){border-top:none}.strip-item:nth-child(odd){border-left:none;padding-left:0}}
-@media (max-width:520px){.strip-in{grid-template-columns:1fr}.strip-item{border-left:none;padding-left:0;border-top:1px solid var(--line)}.strip-item:first-child{border-top:none}}
+:root{color-scheme:light;--navy:#07111f;--navy2:#0b1b2d;--ink:#172333;--muted:#596779;--paper:#f4f1e9;--paper2:#ebe6dc;--white:#fffdf8;--line:#d7d0c4;--line-soft:rgba(23,35,51,.09);--gold:#d6ad5b;--gold-light:#eed590;--gold-dark:#94702f;--sans:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--serif:"Noto Serif SC","Songti SC","STSong",serif;--mono:"SFMono-Regular",Consolas,monospace;--wrap:1160px;--nav-h:72px;--radius-sm:10px;--radius-control:14px;--radius-card:20px;--radius-image:24px;--radius-feature:28px;--radius-dialog:30px;--radius-pill:999px;--shadow-soft:0 18px 52px rgba(16,29,44,.09);--shadow-float:0 26px 76px rgba(0,0,0,.2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}img{display:block;max-width:100%}button,input,select,textarea{font:inherit}button,a,summary{touch-action:manipulation}a{color:inherit}button{color:inherit}:focus-visible{outline:3px solid #9a742e;outline-offset:4px}::selection{background:#d6ad5b55}.wrap{width:min(var(--wrap),calc(100% - 64px));margin:auto}.skip-link{position:fixed;z-index:1000;top:8px;left:8px;padding:10px 14px;background:white;transform:translateY(-150%)}.skip-link:focus{transform:none}
+.site-nav{height:var(--nav-h);position:sticky;top:0;z-index:50;background:rgba(7,17,31,.94);color:#f5f1e7;border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:saturate(125%) blur(16px)}.nav-inner{width:min(1320px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center;gap:24px}.brand{display:flex;align-items:center;gap:11px;min-width:max-content;color:white;text-decoration:none}.brand-mark{width:34px;height:34px;border:1px solid #d6ad5b99;border-radius:50%;display:grid;place-items:center;color:var(--gold-light);font-size:17px}.brand-name{display:block;font-size:16px;font-weight:750;letter-spacing:.12em;line-height:1.2}.brand-en{display:block;margin-top:3px;color:#aeb9c8;font:9px var(--mono);letter-spacing:.17em}.nav-links{display:flex;align-items:center;gap:3px;margin-left:auto}.nav-links a{padding:9px 10px;color:#c1c9d2;text-decoration:none;font-size:12px;white-space:nowrap}.nav-links a:hover{color:var(--gold-light)}.nav-cta,.button{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:48px;padding:0 18px;border:1px solid transparent;border-radius:var(--radius-control);text-decoration:none;font-weight:700;font-size:14px;cursor:pointer;transition:background .22s,color .22s,border-color .22s,transform .22s,box-shadow .22s}.nav-cta,.button-primary{background:var(--gold);color:#1d1a12;box-shadow:0 6px 22px rgba(214,173,91,.15)}.nav-cta:hover,.button-primary:hover{background:#edca78;transform:translateY(-1px)}.button-secondary{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.035);color:white;border-radius:var(--radius-control)}.button-secondary:hover{border-color:var(--gold-light);color:var(--gold-light)}.menu-toggle{display:none;margin-left:auto;width:44px;height:44px;border:1px solid #ffffff40;border-radius:var(--radius-sm);background:rgba(255,255,255,.04);color:white;cursor:pointer;border-color:rgba(255,255,255,.2);transition:background .2s,border-color .2s}.menu-toggle span{display:block;width:19px;height:1px;margin:5px auto;background:currentColor}
+/* A short, scroll-linked starfield. The HTML star and copy remain if JS/Canvas fail. */
+.intro-track{position:relative;min-height:100svh;background:var(--navy);color:white}.intro-track.is-scroll{height:150svh;min-height:0}.intro-stage{position:relative;isolation:isolate;min-height:calc(100svh - var(--nav-h));overflow:hidden;background:radial-gradient(ellipse at 72% 36%,#142741 0%,#0a1729 38%,#07111f 74%)}.intro-track.is-scroll .intro-stage{position:sticky;top:0;height:100svh;min-height:0}.intro-stage:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 75% 34%,#d6ad5b13,transparent 36%),linear-gradient(180deg,#07111f08,#07111f38 78%,var(--navy))}.intro-stage:after{content:"";position:absolute;inset:55% 0 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,#07111fa6)}#starfield{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.star-core{position:absolute;z-index:0;left:72%;top:36%;width:clamp(92px,11vw,148px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(var(--star-scale,1));background:radial-gradient(circle at 38% 32%,#fff8e8 0%,#f4e8cd 12%,#d4c095 38%,#958a75 66%,#526173 86%,rgba(17,31,47,.18) 100%);box-shadow:0 0 26px rgba(225,207,167,.16),0 0 76px rgba(181,160,121,.1),0 0 132px rgba(142,128,98,.045);will-change:transform}.star-core:before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#ffeaaf8c,transparent 48%);mix-blend-mode:screen}.star-core:after{content:none}.hero-copy{position:absolute;z-index:3;left:max(7vw,calc((100vw - 1320px)/2));top:52%;width:min(680px,52vw);transform:translateY(-31%)}.eyebrow,.kicker{margin:0 0 12px;color:var(--gold-dark);font:600 10px var(--mono);letter-spacing:.2em;text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold-light)}.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}.hero-copy h1{max-width:12em;margin:20px 0 18px;font:650 clamp(42px,5.6vw,76px)/1.18 var(--serif);letter-spacing:.015em}.hero-copy h1 em{font-style:normal;color:var(--gold-light)}.hero-lede{max-width:38em;margin:0 0 26px;color:#d4dbe3;font-size:clamp(15px,1.35vw,18px);line-height:1.85}.hero-actions{display:flex;flex-wrap:wrap;gap:11px}.hero-proof{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:25px;color:#aab5c2;font-size:12px}.hero-proof span{display:inline-flex;align-items:center;gap:8px}.hero-proof span:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold)}.scroll-cue{position:absolute;z-index:3;right:34px;bottom:26px;display:flex;align-items:center;gap:13px;color:#c3ccd6;text-decoration:none;font:10px var(--mono);letter-spacing:.14em}.scroll-cue:after{content:"↓";display:grid;place-items:center;width:30px;height:30px;border:1px solid #ffffff4d;border-radius:50%;color:var(--gold-light);font-size:14px}.star-intro-status{position:absolute;left:34px;bottom:34px;z-index:3;color:#92a0b1;font:9px var(--mono);letter-spacing:.16em}
+.intro-track.has-canvas .star-core{background:transparent;box-shadow:none;pointer-events:none}.intro-track.has-canvas .star-core::before,.intro-track.has-canvas .star-core::after{content:none}
+.section{padding:clamp(78px,10vw,138px) 0}.section-light{background:var(--paper)}.section-white{background:var(--white)}.section-dark{background:var(--navy);color:#f7f3e9}.section-head{display:grid;grid-template-columns:minmax(130px,.35fr) minmax(0,1.65fr);gap:30px;align-items:start;margin-bottom:54px}.section-index{padding-top:10px;color:var(--gold-dark);font:11px var(--mono);letter-spacing:.14em}.section-dark .section-index,.section-dark .kicker{color:var(--gold-light)}.section-head h2{max-width:16em;margin:0;font:600 clamp(31px,4.2vw,54px)/1.32 var(--serif)}.section-intro{max-width:680px;margin:18px 0 0;color:var(--muted);font-size:16px}.section-dark .section-intro{color:#bdc5ce}
+.pain-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:start}.pain-copy h2{max-width:11em;margin-bottom:18px;font:600 clamp(32px,4vw,50px)/1.35 var(--serif)}.pain-copy p{max-width:30em;color:var(--muted)}.pain-list{border-top:1px solid var(--line)}.pain-row{display:grid;grid-template-columns:48px minmax(150px,.7fr) 1.3fr;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}.pain-num{color:var(--gold-dark);font:11px var(--mono)}.pain-row h3{margin:0;font-size:16px}.pain-row p{margin:0;color:var(--muted);font-size:14px}
+.scenario-list{border-top:0;display:grid;gap:16px}.scenario{display:grid;grid-template-columns:66px minmax(250px,.9fr) minmax(250px,1fr) minmax(220px,.85fr);gap:26px;align-items:start;padding:26px;border:1px solid rgba(255,255,255,.075);border-radius:var(--radius-card);background:rgba(255,255,255,.025);transition:background .25s,border-color .25s}.scenario-no{padding-top:3px;color:var(--gold-light);font:12px var(--mono)}.scenario-visual{margin:0;overflow:hidden;background:#111d2b;border-radius:var(--radius-image);border:1px solid rgba(255,255,255,.08)}.scenario-visual img{width:100%;aspect-ratio:1.5;object-fit:cover;transition:transform .5s;border-radius:calc(var(--radius-image) - 6px)}.scenario:hover .scenario-visual img{transform:scale(1.025)}.scenario-visual figcaption{padding:10px 12px;color:#aeb9c8;font-size:10px;background:rgba(255,255,255,.025)}.scenario-title{margin:0 0 10px;font:600 clamp(22px,2.4vw,30px)/1.35 var(--serif)}.scenario-problem{margin:0 0 18px;color:#c2cbd5;font-size:14px}.scenario-details{display:grid;gap:12px}.detail-line{padding-top:10px;border-top:1px solid rgba(255,255,255,.11)}.detail-line dt{margin-bottom:4px;color:var(--gold-light);font:10px var(--mono);letter-spacing:.12em}.detail-line dd{margin:0;color:#e0e4e7;font-size:13px;line-height:1.7}.scenario-fit{margin-top:14px;color:#abb7c4;font-size:12px}.scenario-fit b{color:#ece4d1}.pilot-note{margin-top:28px;padding:16px 20px;border-left:1px solid rgba(214,173,91,.65);background:rgba(255,255,255,.035);color:#c5ced8;font-size:13px;border-radius:var(--radius-control)}
+.delivery-flow{display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}.delivery-step{position:relative;padding:22px 22px 0 0}.delivery-step:not(:last-child):after{content:"→";position:absolute;right:12px;top:20px;color:var(--gold-dark);font-size:19px}.step-n{display:inline-flex;margin-bottom:16px;color:var(--gold-dark);font:11px var(--mono);align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 9px;border-radius:var(--radius-pill);background:rgba(214,173,91,.11)}.delivery-step h3{margin:0 0 9px;font-size:16px}.delivery-step p{max-width:20em;margin:0;color:var(--muted);font-size:13px}.capability-band{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;margin-top:62px;padding:34px;background:#ebe7df;border-radius:var(--radius-feature)}.capability-band img{width:100%;max-height:260px;object-fit:cover;border-radius:calc(var(--radius-feature) - 8px)}.capability-band h3{max-width:15em;margin:0 0 12px;font:600 26px/1.4 var(--serif)}.capability-band p{margin:0;color:var(--muted);font-size:14px}.capability-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.capability-tags span{padding:6px 9px;border:1px solid rgba(71,84,102,.18);color:#475466;font-size:11px;border-radius:var(--radius-sm);background:rgba(255,255,255,.3)}.data-caution,.process-boundary{margin:22px 0 0;color:#687585;font-size:12px}
+.demo-section{background:#0b1725;color:#f5f1e7}.demo-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}.demo-copy h2{max-width:11em;margin-bottom:18px;font:600 clamp(32px,4vw,48px)/1.34 var(--serif)}.demo-copy p{max-width:34em;color:#bdc6d0;font-size:14px}.demo-disclaimer{margin-top:26px;padding:14px 16px;border-left:2px solid rgba(214,173,91,.65);background:rgba(255,255,255,.035);color:#cad1d8;font-size:12px;border:1px solid rgba(214,173,91,.18);border-radius:var(--radius-control)}.demo-window{border:1px solid rgba(255,255,255,.11);background:#101f30;box-shadow:0 24px 68px rgba(0,0,0,.16);border-radius:var(--radius-feature);overflow:hidden}.demo-window-head{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.09)}.demo-window-head strong{font-size:13px}.demo-badge{padding:4px 8px;border:1px solid rgba(238,213,144,.42);color:var(--gold-light);font:9px var(--mono);border-radius:var(--radius-pill);background:rgba(238,213,144,.045)}.demo-tabs{display:flex;flex-wrap:wrap;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.09)}.demo-tab{min-height:44px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:#aeb9c8;font-size:12px;cursor:pointer}.demo-tab[aria-pressed=true]{border-bottom-color:var(--gold);color:white}.demo-panel{min-height:260px;padding:22px 20px}.demo-panel[hidden]{display:none}.demo-label{margin-bottom:12px;color:var(--gold-light);font:10px var(--mono);letter-spacing:.12em}.demo-panel p{margin-bottom:14px;color:#e1e5e8;font-size:13px}.demo-question-list{display:flex;flex-wrap:wrap;gap:8px}.demo-question,.demo-action{min-height:40px;padding:8px 12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.035);color:#eef1f4;font-size:12px;cursor:pointer;border-radius:var(--radius-control);transition:background .2s,border-color .2s,color .2s}.demo-question:hover,.demo-action:hover{border-color:var(--gold);color:var(--gold-light)}.demo-result{min-height:58px;margin-top:18px;padding:12px 14px;border-left:0;background:rgba(0,0,0,.2);color:#dfe4e8;font-size:12px;white-space:pre-line;border-radius:var(--radius-control)}.demo-result:empty{display:none}.demo-source{display:block;margin-top:8px;color:#aab7c4;font-size:10px}
+.process-list{border-top:0}.process-row{display:grid;grid-template-columns:70px minmax(170px,.7fr) 1fr 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line-soft);align-items:start}.process-count{color:var(--gold-dark);font:12px var(--mono);display:grid;place-items:center;width:34px;height:34px;border-radius:var(--radius-pill);background:rgba(214,173,91,.12)}.process-row h3{margin:0;font-size:17px}.process-row p{margin:0;color:var(--muted);font-size:13px}.process-row b{display:block;margin-bottom:5px;color:var(--ink);font-size:11px}
+.about-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw}.about-layout h2{max-width:10em;margin:0;font:600 clamp(32px,4vw,48px)/1.35 var(--serif)}.about-copy p{max-width:54em;color:#c4ccd5;font-size:14px}.about-status{margin-top:24px;padding:16px 18px;border:1px solid rgba(238,213,144,.25);color:#d8dfe6;font-size:12px;border-radius:var(--radius-card);background:rgba(255,255,255,.025)}.faq-list{border-top:0}.faq-list details{border-bottom:1px solid var(--line);margin-bottom:10px;border:1px solid rgba(23,35,51,.045);border-radius:var(--radius-card);background:rgba(255,255,255,.42);transition:background .2s,border-color .2s}.faq-list summary{position:relative;padding:18px 52px 18px 18px;font-size:15px;font-weight:700;cursor:pointer;list-style:none;border-radius:var(--radius-card)}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:"+";position:absolute;right:18px;top:14px;color:var(--gold-dark);font-size:22px;font-weight:400}.faq-list details[open] summary:after{content:"−"}.faq-list details p{max-width:850px;margin:0;padding:0 52px 20px 18px;color:var(--muted);font-size:14px}
+.contact-section{background:#e9e4d9}.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:7vw;align-items:start}.contact-copy h2{max-width:11em;margin:0 0 16px;font:600 clamp(32px,4.1vw,50px)/1.34 var(--serif)}.contact-copy>p{max-width:34em;color:var(--muted);font-size:14px}.phone-link{display:inline-flex;align-items:center;gap:10px;margin-top:16px;color:#5c4317;font-size:20px;font-weight:750;text-decoration:none}.phone-link:after{content:"↗";font-size:14px}.contact-form{padding:25px 28px;background:var(--white);border:1px solid rgba(23,35,51,.07);border-radius:var(--radius-image);box-shadow:var(--shadow-soft)}.contact-form h3{margin:0 0 7px;font-size:18px}.contact-form>p{margin-bottom:18px;color:var(--muted);font-size:12px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px;margin-bottom:14px}.field-full{grid-column:1/-1}.field label{font-size:12px;font-weight:650}.field input,.field select,.field textarea,.generated-message{width:100%;min-height:44px;padding:10px 11px;border:1px solid rgba(23,35,51,.18);border-radius:var(--radius-control);background:white;color:var(--ink)}.field textarea{min-height:92px;resize:vertical}.field input::placeholder,.field textarea::placeholder{color:#8b929b}.form-out{display:none;margin-top:16px;padding:14px;background:#f0ede6;border:1px solid rgba(23,35,51,.06);border-radius:var(--radius-control)}.form-out.is-visible{display:block}.generated-message{height:110px;resize:vertical;font-size:12px;line-height:1.6}.form-status{min-height:22px;margin:8px 0 0;color:#52606f;font-size:12px}.privacy-hint{margin-top:14px;color:#6b7784;font-size:11px}.form-error{display:none;color:#9a372e;font-size:12px}.form-error.is-visible{display:block}.site-footer{padding:32px 0;background:#07111f;color:#c4ccd5}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.footer-copy{margin:10px 0 0;color:#8f9baa;font-size:11px}.footer-links{display:flex;flex-wrap:wrap;gap:16px}.footer-links a,.footer-links button{padding:8px 0;border:0;background:none;color:#c4ccd5;text-decoration:none;font-size:12px;cursor:pointer;border-radius:var(--radius-sm);transition:color .2s,background .2s}.footer-links a:hover,.footer-links button:hover{color:var(--gold-light)}
+.legal-dialog{width:min(620px,calc(100% - 28px));max-height:min(80vh,720px);padding:0;border:1px solid rgba(23,35,51,.1);background:var(--white);color:var(--ink);box-shadow:0 28px 88px rgba(0,0,0,.24);border-radius:var(--radius-dialog);overflow:hidden}.legal-dialog::backdrop{background:#040911b8}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;font:600 23px var(--serif)}.dialog-close{width:40px;height:40px;border:1px solid rgba(23,35,51,.12);background:transparent;cursor:pointer;font-size:20px;border-radius:var(--radius-sm)}.dialog-content{padding:8px 22px 24px;color:var(--muted);font-size:14px}.dialog-content p{margin:14px 0}
+@media(max-width:1050px){.nav-inner{gap:12px}.nav-links a{padding-inline:7px;font-size:11px}.nav-cta{padding-inline:12px}.scenario{grid-template-columns:44px minmax(220px,.9fr) minmax(230px,1fr)}.scenario-title-block{grid-column:2;grid-row:1}.scenario-visual{grid-column:2;grid-row:2}.scenario-details{grid-column:3;grid-row:1/span 2}.scenario-fit{grid-column:2/4}}
+@media(max-width:760px){:root{--nav-h:64px}.wrap{width:min(calc(100% - 40px),var(--wrap))}.nav-inner{width:calc(100% - 32px)}.menu-toggle{position:relative;z-index:2;display:block;flex:0 0 44px}.nav-cta{display:none}.nav-links{position:absolute;top:var(--nav-h);left:12px;right:12px;padding:10px 16px 16px;background:#07111f;border:1px solid rgba(255,255,255,.1);border-top:0;border-radius:0 0 var(--radius-card) var(--radius-card);box-shadow:0 18px 38px rgba(0,0,0,.18);display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-6px);transition:max-height .28s ease,opacity .2s ease,transform .28s ease,visibility 0s linear .28s}.nav-links.is-open{max-height:240px;opacity:1;visibility:visible;transform:translateY(0);transition-delay:0s}.nav-links a{padding:12px 4px;border-bottom:1px solid #ffffff14;font-size:14px}.intro-track.is-scroll{height:145svh}.intro-stage{min-height:calc(100svh - var(--nav-h))}.intro-track.is-scroll .intro-stage{height:100svh}.star-core{left:50%;top:31%;width:clamp(86px,25vw,112px)}.hero-copy{left:20px;right:20px;top:53%;width:auto;transform:translateY(-10%)}.hero-copy h1{max-width:12em;margin-top:15px;font-size:clamp(36px,9.5vw,48px);line-height:1.2}.hero-lede{max-width:100%;margin-bottom:19px;font-size:14px;line-height:1.75;overflow-wrap:anywhere}.hero-actions{gap:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.hero-actions .button{flex:initial;min-width:0;padding-inline:8px;font-size:13px;white-space:normal;width:100%}.hero-proof{gap:6px 12px;margin-top:17px;font-size:10px}.scroll-cue{right:20px;bottom:18px;font-size:0}.scroll-cue:after{font-size:14px}.star-intro-status{left:20px;bottom:27px;font-size:8px}.section{padding:74px 0}.section-head{grid-template-columns:1fr;gap:8px;margin-bottom:34px}.section-index{padding-top:0}.section-head h2,.pain-copy h2{font-size:34px}.section-intro{margin-top:12px;font-size:14px}.pain-layout,.demo-grid,.about-layout,.contact-grid{grid-template-columns:1fr;gap:32px}.pain-row{grid-template-columns:32px 1fr;gap:8px 12px;padding:17px 0}.pain-row p{grid-column:2}.scenario{grid-template-columns:34px minmax(0,1fr);gap:12px 14px;padding:26px 0}.scenario-no{grid-row:1/span 3}.scenario-visual,.scenario-title-block,.scenario-details,.scenario-fit{grid-column:2;grid-row:auto}.scenario-visual img{aspect-ratio:1.55}.scenario-title{font-size:25px}.scenario-details{grid-template-columns:1fr 1fr;gap:10px}.delivery-flow{grid-template-columns:1fr;border-top:0}.delivery-step{display:grid;grid-template-columns:40px 1fr;gap:0 12px;padding:15px 0;border-top:1px solid var(--line)}.delivery-step .step-n{grid-row:1/span 2;margin:3px 0 0}.delivery-step h3{margin-bottom:5px}.delivery-step p{max-width:none;grid-column:2}.delivery-step:not(:last-child):after{content:"↓";right:8px;top:auto;bottom:-14px;z-index:2;padding:0 5px;background:var(--paper);font-size:14px}.capability-band{grid-template-columns:1fr;gap:20px;margin-top:38px;padding:20px}.capability-band h3{font-size:23px}.demo-grid{gap:25px}.demo-copy h2{font-size:34px}.demo-panel{min-height:270px;padding:17px 14px}.demo-tabs{padding-inline:8px}.demo-tab{padding-inline:9px;font-size:11px}.process-row{grid-template-columns:38px 1fr;gap:6px 12px;padding:19px 0}.process-count{grid-row:1/span 3}.process-row h3{font-size:16px}.process-row p{grid-column:2}.contact-form{padding:20px 16px}.field-grid{grid-template-columns:1fr}.field-full{grid-column:auto}.footer-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:390px){.wrap{width:calc(100% - 32px)}.brand-name{font-size:14px}.brand-en{font-size:8px}.hero-copy{left:16px;right:16px;top:52%}.hero-copy h1{font-size:35px}.hero-proof{font-size:9px}.hero-actions .button{min-height:45px;font-size:12px}.scenario-details{grid-template-columns:1fr}}
+.contact-form .button-secondary{border-color:rgba(148,112,47,.55);background:transparent;color:#5c4317;border-radius:var(--radius-control)}.contact-form .button-secondary:hover{border-color:#5c4317;background:#f4f1e9;color:#3d2b0c}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.intro-track.is-scroll{height:auto;min-height:100svh}.intro-track.is-scroll .intro-stage{position:relative;top:auto;height:auto;min-height:100svh}.scenario-visual img{transform:none!important}}
+
+/* V3.0 refinement: calmer rhythm, explicit engineering model, and responsive inputs. */
+.site-nav.is-scrolled{background:rgba(7,17,31,.985);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.text-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--gold-light);font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(238,213,144,.4);padding:0 0 5px}.text-link:hover{color:white;border-color:white}
+.scenario{grid-template-columns:70px minmax(230px,.82fr) minmax(250px,1fr) minmax(245px,1fr);gap:24px;padding:28px 26px}.scenario-title-block{min-width:0}.scenario-details{min-width:0}.detail-line dd{line-height:1.8}.scenario-visual img{aspect-ratio:1.35}.demo-input-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}.demo-input{width:100%;min-height:44px;margin:4px 0 12px;padding:11px 12px;border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-control);background:#0b1725;color:#f5f1e7}.demo-input::placeholder{color:#8794a3}.demo-textarea{min-height:96px;resize:vertical}.demo-hint{color:#aeb9c8;font-size:11px}.architecture-map{max-width:880px;margin:10px auto 0;padding:24px 32px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-feature);background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}.arch-layer{display:flex;align-items:center;gap:18px;min-height:72px;padding:14px 18px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-control);background:rgba(5,13,23,.55)}.arch-layer-main{border-color:rgba(214,173,91,.5);background:rgba(214,173,91,.075)}.arch-index{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid rgba(238,213,144,.35);border-radius:50%;color:var(--gold-light);font:11px var(--mono)}.arch-layer strong,.arch-layer small{display:block}.arch-layer strong{font-size:14px}.arch-layer small{margin-top:3px;color:#b4bfcb;font-size:11px}.arch-tag{margin-left:auto;color:var(--gold-light);font-size:10px;text-align:right}.arch-flow{text-align:center;height:27px;color:var(--gold-light);font:17px var(--mono)}.architecture-note{max-width:880px;margin:18px auto 0;color:#aeb9c8;font-size:12px}.contact-steps{display:grid;gap:9px;margin:24px 0 0;padding:0;list-style:none;counter-reset:contact}.contact-steps li{counter-increment:contact;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;color:#475466;font-size:12px}.contact-steps li:before{content:"0" counter(contact);color:var(--gold-dark);font:10px var(--mono)}.section-index{white-space:nowrap}.process-list{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.process-row{grid-template-columns:44px minmax(130px,.65fr) 1fr;gap:16px 20px}.process-row p:last-child{grid-column:3}.process-row h3{align-self:center}.contact-form .button-secondary{background:#101f30;color:#fff}
+@media(max-width:1050px){.scenario{grid-template-columns:48px minmax(0,1fr) minmax(0,1.1fr);gap:20px}.scenario-title-block{grid-column:2;grid-row:1}.scenario-visual{grid-column:2;grid-row:2}.scenario-details{grid-column:3;grid-row:1/span 2}.scenario-fit{grid-column:2/4}.process-list{column-gap:26px}.process-row{grid-template-columns:38px minmax(105px,.65fr) 1fr;gap:14px}.process-row p:last-child{grid-column:3}}
+@media(max-width:760px){.section-head{grid-template-columns:1fr;gap:12px;margin-bottom:34px}.section-index{padding-top:0}.scenario-list{gap:12px}.scenario{grid-template-columns:1fr;gap:14px;padding:20px}.scenario-no{grid-column:1;grid-row:auto}.scenario-title-block,.scenario-visual,.scenario-details,.scenario-fit{grid-column:1;grid-row:auto}.scenario-visual img{aspect-ratio:1.7}.scenario-details{gap:8px}.detail-line{padding-top:9px}.delivery-flow{grid-template-columns:1fr 1fr;gap:8px 20px}.delivery-step{padding:18px 10px 8px 0;border-top:1px solid var(--line)}.delivery-step:not(:last-child):after{content:""}.delivery-step:last-child{grid-column:1/-1}.capability-band{grid-template-columns:1fr;gap:22px;padding:20px;border-radius:var(--radius-image)}.capability-band img{max-height:190px}.architecture-map{padding:14px;border-radius:var(--radius-image)}.arch-layer{gap:11px;padding:12px;align-items:flex-start}.arch-layer small{line-height:1.6}.arch-tag{max-width:92px;padding-top:2px;line-height:1.5}.process-list{grid-template-columns:1fr}.process-row{grid-template-columns:36px minmax(0,1fr);gap:10px 14px;padding:18px 0}.process-row h3{grid-column:2}.process-row p,.process-row p:last-child{grid-column:2}.pain-layout,.demo-grid,.about-layout,.contact-grid{grid-template-columns:1fr;gap:28px}.pain-row{grid-template-columns:32px minmax(90px,.65fr) 1.2fr;gap:12px;padding:16px 0}.demo-panel{padding:18px 15px}.demo-input-row{grid-template-columns:1fr}.demo-input-row .demo-action{width:100%}.field-grid{grid-template-columns:1fr}.field-full{grid-column:1}.contact-form{padding:20px}.hero-copy{top:49%;width:min(600px,calc(100% - 40px));left:20px;transform:translateY(-24%)}.hero-copy h1{max-width:11em;font-size:clamp(35px,8.5vw,54px)}.star-core{left:72%;top:29%}.hero-actions .button{flex:1 1 calc(50% - 8px);padding-inline:10px;font-size:12px}.scroll-cue{right:18px;bottom:16px}.star-intro-status{left:20px;bottom:22px}}
+@media(max-width:430px){.pain-row{grid-template-columns:28px 1fr;gap:7px 10px}.pain-row p{grid-column:2}.hero-copy{top:47%}.hero-copy h1{font-size:clamp(34px,9vw,40px)}.hero-actions{gap:8px}.hero-actions .button{min-height:46px}.arch-tag{display:none}.demo-tabs{padding-inline:8px}.demo-tab{padding-inline:9px;font-size:11px}}
+@media(max-width:760px){html:not(.js) .nav-inner{height:auto;min-height:var(--nav-h);flex-wrap:wrap;padding-block:10px}html:not(.js) .menu-toggle{display:none}html:not(.js) .nav-links{position:static;order:3;flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;max-height:none;padding:8px 0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;opacity:1;visibility:visible;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scenario-visual img,.button,.nav-cta{transition:none}}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-nav"><div class="nav-inner">
+  <a class="brand" href="#top" aria-label="长庚智能首页"><span class="brand-mark" aria-hidden="true">✳</span><span><span class="brand-name">长庚智能</span><span class="brand-en">CHANGGENG INTELLIGENCE</span></span></a>
+  <button class="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+  <nav class="nav-links" id="primary-nav" aria-label="主导航"><a href="#solutions">解决场景</a><a href="#delivery">怎么落地</a><a href="#demo">演示沙盒</a><a href="#architecture">技术架构</a><a href="#process">合作流程</a><a href="#about">关于长庚</a><a href="#faq">常见问题</a></nav>
+  <a class="nav-cta" href="#contact">预约业务诊断 <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main-content">
+  <section class="intro-track" id="top" aria-labelledby="hero-title"><div class="intro-stage">
+    <canvas id="starfield" aria-hidden="true"></canvas><span class="star-core" aria-hidden="true"></span>
+    <div class="hero-copy"><p class="eyebrow">中小企业 AI 咨询 · 工程交付 · 持续优化</p><h1 id="hero-title">让 AI 真正进入<br /><em>中小企业的业务流程。</em></h1>
+      <p class="hero-lede">从业务诊断，到 AI 系统交付。长庚智能面向中小企业提供 AI 咨询、定制开发、系统集成与部署运维，帮助其将 AI 能力转化为可运行、可管理的业务系统。</p>
+      <div class="hero-actions"><a class="button button-primary" href="#contact">预约业务诊断 <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#solutions">探索 AI 解决方案 <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-proof" aria-label="服务方式"><span>从业务现场出发</span><span>连接数据与现有系统</span><span>交付后持续优化</span></div>
+    </div><p class="star-intro-status" aria-hidden="true">01 / INTELLIGENCE IN MOTION</p><a class="scroll-cue" href="#pain">向下了解服务</a>
+  </div></section>
 
-<style>
-/* ---------- FDE editorial ---------- */
-.fde-grid{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:start}
-.serif-h{font-family:var(--serif);font-size:clamp(27px,3.9vw,40px);font-weight:900;line-height:1.45;letter-spacing:.01em}
-.fde-grid .body{margin-top:26px}
-.fde-grid .body p{color:var(--ink-2);margin-bottom:16px;font-size:16px}
-.fde-grid .body p strong{color:#fff}
-.vs{border-top:1px solid var(--line)}
-.vs-row{display:grid;grid-template-columns:132px 1fr;gap:18px;padding:19px 4px;border-bottom:1px solid var(--line);align-items:baseline}
-.vs-row .who{font-weight:700;font-size:14.5px;color:var(--ink-3)}
-.vs-row .what{font-size:14.5px;color:var(--ink-2)}
-.vs-row.us{background:rgba(211,171,85,.055);margin:0 -14px;padding-left:14px;padding-right:14px;border-bottom-color:rgba(211,171,85,.25)}
-.vs-row.us .who{color:var(--gold-2)}
-.vs-row.us .what{color:var(--ink)}
-@media (max-width:900px){.fde-grid{grid-template-columns:1fr;gap:40px}.vs-row{grid-template-columns:104px 1fr}}
-/* ---------- visual break ---------- */
-.visual{position:relative;height:min(540px,64vh);min-height:340px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);will-change:transform}
-.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,16,.42),transparent 34%,transparent 55%,rgba(3,5,16,.8))}
-.visual-in{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end}
-.visual-in .wrap{width:100%;padding-bottom:44px}
-.visual blockquote{margin:0;font-family:var(--serif);font-size:clamp(23px,3.6vw,34px);font-weight:900;line-height:1.5;max-width:22em;color:#fff}
-.visual figcaption{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--gold-2)}
-/* ---------- scene cards ---------- */
-.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.scene{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,.61,.36,1),border-color .35s}
-.scene:hover{transform:translateY(-5px);border-color:var(--line-2)}
-.scene-media{aspect-ratio:16/10;overflow:hidden;position:relative}
-.scene-media img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,.61,.36,1)}
-.scene:hover .scene-media img{transform:scale(1.055)}
-.scene-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(3,5,16,.45))}
-.scene-body{padding:26px 26px 24px;display:flex;flex-direction:column;flex:1}
-.scene .cat{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.26em;color:var(--gold)}
-.scene h3{font-size:20.5px;margin:11px 0 3px;color:#fff}
-.scene .pain{font-size:14px;color:var(--gold-2);font-weight:600;margin-bottom:11px}
-.scene .desc{font-size:14.5px;color:var(--ink-2)}
-.scene-meta{margin-top:auto;padding-top:20px}
-.scene-specs{display:flex;gap:0;border-top:1px solid var(--line);padding-top:15px}
-.scene-specs div{flex:1}
-.scene-specs div + div{border-left:1px solid var(--line);padding-left:16px}
-.scene-specs dt{font-size:11.5px;color:var(--ink-3);margin:0}
-.scene-specs dd{margin:2px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
-.detail-btn{margin-top:18px;display:inline-flex;align-items:center;gap:8px;background:none;border:none;border-top:1px solid var(--line);width:100%;padding:15px 0 0;color:var(--gold-2);font-family:var(--sans);font-size:14.5px;font-weight:700;cursor:pointer;text-align:left;min-height:44px}
-.detail-btn .arr{transition:transform .25s}
-.detail-btn:hover .arr{transform:translateX(4px)}
-@media (max-width:960px){.scene-grid{grid-template-columns:1fr;max-width:560px}}
-/* ---------- capabilities ---------- */
-.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-.cap{display:grid;grid-template-columns:58px 1fr;gap:6px;padding:23px 0;border-top:1px solid var(--line)}
-.cap-n{font-family:var(--serif);font-size:21px;font-weight:900;color:var(--gold);line-height:1.35}
-.cap b{font-size:16.5px;display:block;margin-bottom:3px;color:#fff}
-.cap span{font-size:14.5px;color:var(--ink-2);display:block;line-height:1.7}
-.cap-note{margin-top:34px;font-size:14.5px;color:var(--ink-2);border:1px solid rgba(211,171,85,.3);background:rgba(211,171,85,.05);border-radius:16px;padding:19px 24px}
-.cap-note b{color:var(--gold-2)}
-@media (max-width:760px){.cap-grid{grid-template-columns:1fr}}
-/* ---------- proof ---------- */
-.proof-sec{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.014),transparent)}
-.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.proof-card{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
-.proof-card:hover{transform:translateY(-4px);border-color:var(--line-2)}
-.proof-card h3{color:#fff;font-size:17.5px;margin-bottom:10px}
-.proof-card p{font-size:14.5px;color:var(--ink-2)}
-.proof-card .stat{margin-top:auto;padding-top:22px}
-.proof-card .stat b{font-family:var(--serif);font-size:31px;color:#fff;font-weight:900;display:block;line-height:1.25}
-.proof-card .stat span{font-size:13px;color:var(--ink-3)}
-@media (max-width:900px){.proof-grid{grid-template-columns:1fr}}
-/* ---------- steps ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.step{border-top:1px solid var(--line-2);padding-top:22px;position:relative}
-.step::before{content:"";position:absolute;top:-1px;left:0;width:44px;height:1px;background:var(--gold)}
-.step .n{font-family:var(--serif);font-size:25px;font-weight:900;color:var(--gold);line-height:1}
-.step .when{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--ink-3);margin-top:10px}
-.step h3{font-size:18px;margin:5px 0 8px;color:#fff}
-.step p{font-size:14px;color:var(--ink-2)}
-.step .out{margin-top:14px;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink-2)}
-.step .out b{color:#fff}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.steps{grid-template-columns:1fr}}
-/* ---------- demo ---------- */
-.demo-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:start}
-.demo-list{display:flex;flex-direction:column;gap:12px}
-.demo-item{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:19px 21px;text-align:left;cursor:pointer;font-family:var(--sans);width:100%;color:var(--ink);transition:border-color .25s,background .25s}
-.demo-item b{font-size:16px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.demo-item span{font-size:13.5px;color:var(--ink-2);display:block;margin-top:3px}
-.demo-item:hover{border-color:var(--line-2)}
-.demo-item[aria-pressed="true"]{border-color:rgba(211,171,85,.55);background:var(--surface-2)}
-.demo-item .go{font-size:12.5px;color:var(--gold-2);font-weight:700;white-space:nowrap;margin:0}
-.chat{border:1px solid var(--line-2);border-radius:20px;background:linear-gradient(170deg,#0b1022,#05070f);overflow:hidden}
-.chat-head{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.chat-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(211,171,85,.8);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.chat-head b{font-size:14.5px;color:#fff}
-.chat-head span{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-left:auto;letter-spacing:.1em}
-.chat-body{padding:20px;display:flex;flex-direction:column;gap:14px;min-height:300px}
-.msg{max-width:88%;padding:12px 16px;border-radius:14px;font-size:14.5px;line-height:1.7}
-.msg.q{align-self:flex-end;background:rgba(211,171,85,.13);border:1px solid rgba(211,171,85,.35);color:#f6ead0;border-bottom-right-radius:4px}
-.msg.a{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink)}
-.msg.a .src{display:block;margin-top:8px;font-size:12px;color:var(--gold-2);border-top:1px dashed var(--line-2);padding-top:7px}
-.chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 18px}
-.chip{border:1px solid var(--line-2);background:transparent;color:var(--ink);border-radius:999px;padding:8px 15px;font-size:13.5px;cursor:pointer;font-family:var(--sans);min-height:40px;transition:border-color .2s,color .2s}
-.chip:hover{border-color:var(--gold);color:var(--gold-2)}
-.demo-note{font-size:12.5px;color:var(--ink-3);margin-top:12px}
-@media (max-width:900px){.demo-grid{grid-template-columns:1fr}}
-/* ---------- about ---------- */
-@media (max-width:1180px){.preview-tag{display:none}}
-.about-grid{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:start}
-.about-body{margin-top:26px}
-.about-body p{color:var(--ink-2);margin-bottom:16px;font-size:16px}
-.about-body p strong{color:#fff}
-.about-side h3{font-size:15px;color:#fff;letter-spacing:.04em;margin-bottom:6px}
-.timeline{border-top:1px solid var(--line);margin-top:14px}
-.tl-row{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line);align-items:baseline}
-.tl-row .st{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
-.tl-row .st.next{color:var(--ink-3)}
-.tl-row b{color:#fff;font-size:15.5px;display:block;margin-bottom:2px}
-.tl-row span{font-size:14px;color:var(--ink-2);display:block;line-height:1.65}
-@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}.tl-row{grid-template-columns:80px 1fr}}
-/* ---------- statement ---------- */
-.statement{padding:150px 0;text-align:center;border-top:1px solid var(--line)}
-.statement .star{margin:0 auto 30px}
-.statement p.big{font-family:var(--serif);font-size:clamp(29px,5.2vw,52px);font-weight:900;line-height:1.5;max-width:20em;margin:0 auto;color:#fff}
-.statement p.big .gold{color:var(--gold-2)}
-.statement p.sub{margin:26px auto 0;color:var(--ink-2);font-size:15.5px;max-width:34em}
-/* ---------- faq ---------- */
-.faq{max-width:840px}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;font-size:16px;padding:19px 4px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;color:#fff}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:22px;color:var(--gold);flex-shrink:0;font-weight:400;transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 4px 21px;color:var(--ink-2);font-size:15px;max-width:44em}
-/* ---------- contact ---------- */
-.contact-sec{border-top:1px solid var(--line);background:radial-gradient(760px 420px at 88% 0%,rgba(211,171,85,.06),transparent 60%)}
-.contact-grid{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start}
-.contact-sec .lead{color:var(--ink-2);margin-top:16px;font-size:16.5px;max-width:30em}
-.contact-card{margin-top:30px;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:28px}
-.contact-card .who{font-family:var(--serif);font-size:22px;color:#fff;font-weight:900}
-.contact-card .role{font-size:13.5px;color:var(--ink-2);margin-top:2px}
-.phone-big{font-family:"Inter",sans-serif;font-size:clamp(24px,3.6vw,31px);font-weight:600;color:var(--gold-2);text-decoration:none;letter-spacing:.04em;display:inline-block;margin-top:16px}
-.contact-card .meta{font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.8}
-.form{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px}
-.form h3{font-size:18px;margin-bottom:4px;color:#fff}
-.form .sub{font-size:13.5px;color:var(--ink-2);margin-bottom:8px}
-.form label{font-size:13.5px;font-weight:600;color:var(--ink-2);display:block;margin:14px 0 6px}
-.form input,.form select,.form textarea{width:100%;border:1px solid var(--line-2);border-radius:12px;padding:11px 14px;font-size:15.5px;background:#060a1a;color:var(--ink);font-family:var(--sans);transition:border-color .2s,box-shadow .2s}
-.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(211,171,85,.16)}
-.form select option{background:#0a0f22;color:var(--ink)}
-.form textarea{resize:vertical;min-height:84px}
-.form .btn{width:100%;margin-top:20px}
-.form-out{display:none;margin-top:16px;background:rgba(211,171,85,.06);border:1px solid rgba(211,171,85,.32);border-radius:14px;padding:17px 19px;font-size:14px}
-.form-out.show{display:block}
-.form-out pre{white-space:pre-wrap;font-family:var(--sans);margin:0 0 12px;line-height:1.7}
-@media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:34px}}
-/* ---------- footer ---------- */
-footer{border-top:1px solid var(--line);padding:64px 0 0;font-size:14px}
-.foot-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.3fr;gap:36px;padding-bottom:48px}
-.foot-brand p{color:var(--ink-2);font-size:13.5px;margin-top:14px;max-width:22em}
-footer h4{font-size:13px;color:#fff;margin:2px 0 14px;letter-spacing:.06em}
-.foot-links{list-style:none;margin:0;padding:0}
-.foot-links li{margin:9px 0}
-.foot-links a{color:var(--ink-2);text-decoration:none;transition:color .2s}
-.foot-links a:hover{color:var(--gold-2)}
-.foot-contact{color:var(--ink-2);line-height:2}
-.foot-contact a{color:var(--ink-2);text-decoration:none}
-.foot-contact a:hover{color:var(--gold-2)}
-.foot-bar{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:12.5px;color:var(--ink-3)}
-.foot-legal-wrap{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
-.foot-legal{background:none;border:none;padding:0;min-height:0;color:var(--ink-3);font-family:var(--sans);font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.foot-legal:hover{color:var(--gold-2)}
-.legal-box{max-width:640px;padding:38px 40px;position:relative}
-.legal-box h3{font-size:22px;color:#fff;margin-bottom:18px;padding-right:44px}
-.legal-box p{font-size:14.5px;color:var(--ink-2);margin-bottom:13px}
-.legal-box .modal-close{top:16px;right:16px}
-@media (max-width:700px){.legal-box{padding:28px 22px}}
-@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
-/* ---------- modal ---------- */
-.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(2,3,10,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:28px 16px}
-.modal-overlay.open{display:flex}
-.modal{width:100%;max-width:880px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:24px;overflow:hidden;animation:mup .38s cubic-bezier(.22,.61,.36,1)}
-@keyframes mup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.modal-media{position:relative;aspect-ratio:21/9;overflow:hidden}
-.modal-media img{width:100%;height:100%;object-fit:cover}
-.modal-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,16,.18),transparent 40%,rgba(13,18,38,.55))}
-.modal-close{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:rgba(3,5,16,.55);color:#fff;font-size:19px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
-.modal-close:hover{border-color:var(--gold);color:var(--gold-2)}
-.modal-thumbs{position:absolute;left:18px;bottom:14px;z-index:3;display:flex;gap:8px}
-.modal-thumbs button{width:64px;height:42px;border-radius:9px;overflow:hidden;border:1.5px solid transparent;padding:0;cursor:pointer;background:none;min-height:0;opacity:.75;transition:opacity .2s,border-color .2s}
-.modal-thumbs button img{width:100%;height:100%;object-fit:cover}
-.modal-thumbs button[aria-pressed="true"]{border-color:var(--gold);opacity:1}
-.modal-thumbs button:hover{opacity:1}
-.modal-body{padding:34px 38px 38px}
-.modal-body .cat{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.26em;color:var(--gold)}
-.modal-body h3{font-size:clamp(23px,3.4vw,29px);color:#fff;margin:10px 0 4px}
-.modal-body .pain{color:var(--gold-2);font-weight:600;font-size:15px;margin-bottom:14px}
-.modal-body .desc{color:var(--ink-2);font-size:15.5px;max-width:44em}
-.modal-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;margin-top:28px}
-.modal-cols h4{font-size:13px;letter-spacing:.08em;color:#fff;margin:0 0 12px}
-.modal-feats{list-style:none;margin:0;padding:0}
-.modal-feats li{font-size:14.5px;color:var(--ink-2);padding:9px 0 9px 24px;position:relative;border-top:1px solid var(--line)}
-.modal-feats li::before{content:"";position:absolute;left:2px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.spec-dl{margin:0}
-.spec-dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
-.spec-dl dt{color:var(--ink-3);flex-shrink:0}
-.spec-dl dd{margin:0;color:var(--ink);font-weight:600;text-align:right}
-.modal-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
-@media (max-width:700px){.modal-body{padding:26px 22px 30px}.modal-cols{grid-template-columns:1fr;gap:24px}.modal-media{aspect-ratio:16/10}}
-@media (prefers-reduced-motion: reduce){
-html{scroll-behavior:auto}
-.chat-dot{animation:none}
-.js [data-reveal]{opacity:1;transform:none;transition:none}
-.btn,.scene,.proof-card,.nav-cta,.detail-btn .arr,.btn .arr{transition:none}
-.modal{animation:none}
-.visual img{transform:none}
-}
-</style>
+  <section class="section section-light" id="pain" aria-labelledby="pain-title"><div class="wrap pain-layout">
+    <div class="pain-copy"><span class="section-index">02 / 业务痛点</span><p class="kicker">企业 AI 的真实起点</p><h2 id="pain-title">企业拥有数据和流程，却缺少连接它们的智能系统。</h2><p>真正的难题往往不在于再加一个工具，而在于让信息、判断与执行在现有业务里连起来。</p></div>
+    <div class="pain-list">
+      <article class="pain-row"><span class="pain-num">01</span><h3>信息分散</h3><p>知识、文档和业务数据分布在不同系统。</p></article>
+      <article class="pain-row"><span class="pain-num">02</span><h3>重复劳动</h3><p>大量工作依赖人工整理、复制和录入。</p></article>
+      <article class="pain-row"><span class="pain-num">03</span><h3>流程割裂</h3><p>不同软件之间缺少自动化连接。</p></article>
+      <article class="pain-row"><span class="pain-num">04</span><h3>数据难用</h3><p>积累的数据难以转化为及时的业务判断。</p></article>
+    </div>
+  </div></section>
 
-<!-- SKY : one persistent full-screen 3D canvas behind the whole first
-     narrative (flight + arrival + manifesto + six JOURNEY acts).
-     Mounted once here; it is never unmounted while scrolling. -->
-<div id="sky-fixed" aria-hidden="true">
-<canvas id="cosmos-fb"></canvas>
-<canvas id="cosmos-gl"></canvas>
-<div id="sky-vignette"></div>
-</div>
+  <section class="section section-light" id="delivery" aria-labelledby="delivery-title"><div class="wrap">
+    <div class="section-head"><span class="section-index">03 / 服务体系</span><div><p class="kicker">从业务问题走到系统交付</p><h2 id="delivery-title">让 AI 从一次诊断，进入持续运行的业务流程。</h2><p class="section-intro">以 FDE（Forward Deployed Engineering，前沿部署工程）方式深入业务现场，和使用者一起拆解流程、验证方案并承担约定范围内的工程交付。</p></div></div>
+    <ol class="delivery-flow" aria-label="长庚智能五环节服务体系">
+      <li class="delivery-step"><span class="step-n">01 / DISCOVER</span><h3>需求诊断</h3><p>理解业务流程，识别适合 AI 改造的环节与风险。</p></li>
+      <li class="delivery-step"><span class="step-n">02 / CONNECT</span><h3>数据连接</h3><p>整合授权文档、数据库、业务系统和外部信息。</p></li>
+      <li class="delivery-step"><span class="step-n">03 / BUILD</span><h3>智能构建</h3><p>开发 AI 应用、Agent 与自动化工作流。</p></li>
+      <li class="delivery-step"><span class="step-n">04 / INTEGRATE</span><h3>系统集成</h3><p>按接口与权限条件接入企业软件和 API。</p></li>
+      <li class="delivery-step"><span class="step-n">05 / OPERATE</span><h3>部署优化</h3><p>上线部署、运行监控、维护和持续迭代。</p></li>
+    </ol>
+    <div class="capability-band"><img src="images/visual.webp" alt="抽象金色数据流线，代表从数据到业务应用的连接" loading="lazy" decoding="async" /><div><p class="kicker">工程交付边界清晰</p><h3>每一项技术能力，都要对应一个业务环节。</h3><p>根据资料、接口、权限和风险选择实现方式。先用原型验证价值，再决定系统集成、部署方式与运维范围；不预设模型，也不承诺未经验证的效果。</p><div class="capability-tags"><span>AI 咨询</span><span>定制开发</span><span>系统集成</span><span>部署运维</span><span>持续优化</span></div></div></div>
+    <p class="data-caution">模型供应商、数据处理位置、保留周期、训练用途与部署方式取决于项目配置和合同约定，开始前逐项确认。</p>
+  </div></section>
 
-<header class="nav" id="site-nav">
-<div class="wrap nav-in">
-<a class="brand" href="#top" aria-label="长庚智能首页">
-<span class="brand-mark" aria-hidden="true">
-<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" fill="#d3ab55"/></svg>
-</span>
-<span>
-<span class="brand-name">长庚智能</span><br />
-<span class="brand-sub">CHANGGENG INTELLIGENCE</span>
-</span>
-</a>
-<span class="preview-tag">官网预览版</span>
-<nav class="nav-links" aria-label="主导航">
-<a href="#fde">什么是 FDE</a>
-<a href="#scenes">三个场景</a>
-<a href="#caps">能力清单</a>
-<a href="#steps">合作方式</a>
-<a href="#demo">在线体验</a>
-<a href="#about">关于长庚</a>
-<a href="#faq">常见问题</a>
-</nav>
-<a class="nav-cta" href="#contact">开始咨询</a>
-<button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4f2ec" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-</button>
-</div>
-<nav class="mnav" aria-label="移动端导航">
-<a href="#fde">什么是 FDE</a>
-<a href="#scenes">三个场景</a>
-<a href="#caps">能力清单</a>
-<a href="#steps">合作方式</a>
-<a href="#demo">在线体验</a>
-<a href="#about">关于长庚</a>
-<a href="#faq">常见问题</a>
-<a href="#contact">开始咨询</a>
-</nav>
-</header>
 
-<main id="top">
+  <section class="section section-dark" id="solutions" aria-labelledby="solutions-title"><div class="wrap">
+    <div class="section-head"><span class="section-index">04 / 解决方案</span><div><p class="kicker">面向真实业务场景</p><h2 id="solutions-title">从具体问题出发，构建企业真正用得上的 AI 系统。</h2><p class="section-intro">以下是可共同评估的方案方向。实际功能、数据范围、集成条件与验收口径以业务诊断和双方确认的方案为准。</p></div></div>
+    <div class="scenario-list">
+      <article class="scenario"><span class="scenario-no">01 / KNOWLEDGE</span><figure class="scenario-visual"><img src="images/scene-kb.webp" alt="文档资料彼此关联的知识网络概念图" loading="lazy" decoding="async" /><figcaption>知识检索概念视觉 · 非产品界面</figcaption></figure>
+        <div class="scenario-title-block"><p class="kicker">知识工作 · 智能办公</p><h3 class="scenario-title">企业知识库与智能办公</h3><p class="scenario-problem">让企业内部知识快速查找、理解和使用，减少重复问询与资料翻找。</p><p class="scenario-fit"><b>典型应用：</b>制度查询、产品资料问答、合同条款提取、会议纪要与待办、多文档对比。</p><a class="text-link" href="#demo" data-demo-target="kb">体验知识库演示 <span aria-hidden="true">↗</span></a></div>
+        <dl class="scenario-details"><div class="detail-line"><dt>核心功能</dt><dd>智能文档问答；PDF、Word、Excel 解析；知识库管理；精准检索与出处引用；报告生成与多轮对话；用户、部门、角色权限；知识更新与索引同步。</dd></div><div class="detail-line"><dt>工程能力</dt><dd>文档解析 · RAG 检索 · 权限过滤 · 引用溯源 · 索引更新</dd></div></dl>
+      </article>
+      <article class="scenario"><span class="scenario-no">02 / SALES</span><figure class="scenario-visual"><img src="images/scene-trade.webp" alt="跨地区业务信息连接的概念地图" loading="lazy" decoding="async" /><figcaption>销售工作流概念视觉 · 非客户系统截图</figcaption></figure>
+        <div class="scenario-title-block"><p class="kicker">销售运营 · 外贸流程</p><h3 class="scenario-title">外贸询盘与客户管理自动化</h3><p class="scenario-problem">帮助企业自动处理询盘、识别客户需求，并让销售跟进有据可查。</p><p class="scenario-fit"><b>典型应用：</b>客户背景整理、产品匹配、报价辅助、历史沟通摘要、沉睡客户识别、重复询盘检测。</p><a class="text-link" href="#demo" data-demo-target="trade">体验询盘演示 <span aria-hidden="true">↗</span></a></div>
+        <dl class="scenario-details"><div class="detail-line"><dt>核心功能</dt><dd>邮箱与网站表单采集；多语言识别；询盘字段提取与意向判断；智能回复草稿；客户自动建档；跟进提醒；销售数据分析。</dd></div><div class="detail-line"><dt>工程能力</dt><dd>邮件与表单接入 · 多语言处理 · 字段抽取 · CRM 同步 · 人工确认</dd></div></dl>
+      </article>
+      <article class="scenario"><span class="scenario-no">03 / INTELLIGENCE</span><figure class="scenario-visual"><img src="images/radar.webp" alt="夜空地平线上的金色星体，作为情报监测概念视觉" loading="lazy" decoding="async" /><figcaption>行业情报概念视觉 · 非实时监控界面</figcaption></figure>
+        <div class="scenario-title-block"><p class="kicker">研究分析 · 外部信息</p><h3 class="scenario-title">行业情报与商业分析自动化</h3><p class="scenario-problem">自动收集、筛选和分析外部信息，为市场、采购与经营判断提供线索。</p><p class="scenario-fit"><b>典型应用：</b>竞品价格、政策法规、招投标、供应链、企业公告、海外市场与风险事件监控。</p><a class="text-link" href="#demo" data-demo-target="radar">体验情报演示 <span aria-hidden="true">↗</span></a></div>
+        <dl class="scenario-details"><div class="detail-line"><dt>核心功能</dt><dd>多源采集；关键词监控；筛选去重；自动分类与标签；新闻摘要；竞品监控；趋势分析；日报、周报和月报生成。</dd></div><div class="detail-line"><dt>工程能力</dt><dd>来源适配 · 任务调度 · 去重分类 · 来源与采集时间 · 判断依据核验</dd></div></dl>
+      </article>
+      <article class="scenario"><span class="scenario-no">04 / AUTOMATION</span><figure class="scenario-visual"><img src="images/visual.webp" alt="抽象数据流线代表跨系统自动化流程的概念视觉" loading="lazy" decoding="async" /><figcaption>自动化流程概念视觉 · 非真实运行后台</figcaption></figure>
+        <div class="scenario-title-block"><p class="kicker">流程工程 · 跨系统执行</p><h3 class="scenario-title">AI 流程自动化与智能 Agent</h3><p class="scenario-problem">让 AI 跨系统、跨岗位处理重复任务，在关键决策处保留人工审批。</p><p class="scenario-fit"><b>典型应用：</b>销售日报、会议任务创建、订单录入、采购审批、邮件分派、多系统同步。</p><a class="text-link" href="#contact">预约自动化方案咨询 <span aria-hidden="true">↗</span></a></div>
+        <dl class="scenario-details"><div class="detail-line"><dt>核心功能</dt><dd>工作流自动化；多 Agent 协作；企业 API 与外部工具调用；CRM、ERP、邮件数据同步；人工审批；任务调度；异常检测、重试与告警；日志监控。</dd></div><div class="detail-line"><dt>工程能力</dt><dd>Agent 编排 · API 集成 · 权限控制 · 审批节点 · 异常处理 · 运行监控</dd></div></dl>
+      </article>
+    </div>
+    <p class="pilot-note">方案方向不代表已接入特定系统或已有客户案例。数据授权、软件接口、模型选择、人工复核和验收标准均在项目开始前逐项确认。</p>
+  </div></section>
 
-<style>
-/* ---------- dive opening: hero pinned, title group exits fast, scene pushes in ---------- */
-.hero-loop-pad{padding-bottom:96px}
-.hero-title-group{will-change:transform,opacity}
-.dive-spacer{height:0}
-.dive-bar{display:none}
-.hero.dive-live{overflow:visible}
-.hero.dive-live .dive-stage{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-bottom:78px}
-.hero.dive-live .hero-in{padding-top:84px;padding-bottom:10px;width:100%}
-.hero.dive-live .dive-spacer{height:118vh}
-.hero.dive-live .dive-bar{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:2;align-items:center;gap:16px;padding:18px 24px calc(18px + env(safe-area-inset-bottom));will-change:opacity}
-.dive-bar .db-brand{font-family:var(--serif);font-weight:900;font-size:16px;letter-spacing:.06em;color:#fff;white-space:nowrap}
-.dive-bar .db-pos{font-size:12.5px;color:var(--ink-2);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dive-bar .db-hint{margin-left:auto;display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.3em;color:var(--ink-2);white-space:nowrap}
-.dive-bar .db-line{width:46px;height:1px;background:linear-gradient(90deg,var(--gold-2),transparent);transform-origin:left;animation:jdrop2 2.2s ease-in-out infinite}
-@keyframes jdrop2{0%{transform:scaleX(.35);opacity:.4}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.35);opacity:.4}}
-@media (max-width:900px){.hero-loop-pad{padding-bottom:64px}}
-@media (max-width:760px){
-.hero.dive-live .dive-spacer{height:92vh}
-.hero.dive-live .hero-in{padding-top:64px}
-.hero-loop-pad{padding-bottom:56px}
-.dive-bar .db-pos{display:none}
-}
-@media (prefers-reduced-motion: reduce){
-.dive-bar .db-line{animation:none}
-#star-canvas,#twinkle-canvas,#constellation-canvas{animation:none}
-}
-</style>
-<!-- COSMOS : scroll-driven flight through a real 3D starfield to Chang Geng -->
-<style>
-/* ---------- cosmos opening: pinned stage, camera driven 1:1 by scroll ---------- */
-.cosmos{position:relative;height:500vh}
-/* one persistent full-screen sky: a fixed canvas pair mounted once and
-   never unmounted, behind the ENTIRE first narrative — the cosmos
-   flight, the arrival, the manifesto and all six JOURNEY acts. The
-   narrative sections keep transparent backgrounds and float over it;
-   the sky dissolves only after the journey ends, across the outro,
-   into the solid chapters that follow. */
-#sky-fixed{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(130% 95% at 50% 30%,#0a1334 0%,#050a20 46%,#02040f 100%)}
-#cosmos-fb{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity 1.1s ease}
-#cosmos-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-#sky-fixed.gl-on #cosmos-fb{opacity:0}
-#sky-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(118% 102% at 50% 42%,transparent 50%,rgba(2,4,15,.64))}
-.cosmos-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.cosmos-title{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;will-change:opacity,transform;pointer-events:none}
-.cosmos-kicker{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.34em;color:var(--gold-2)}
-.cosmos-title h1{font-family:var(--serif);font-size:clamp(54px,9vw,106px);font-weight:900;line-height:1.15;letter-spacing:.09em;color:#fff;margin-top:22px;text-shadow:0 0 54px rgba(140,170,255,.35)}
-.cosmos-sub{margin-top:22px;font-size:clamp(16px,2.4vw,21.5px);color:#e2e8f4;letter-spacing:.04em}
-.cosmos-en{margin-top:14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.3em;color:var(--ink-2);text-transform:uppercase}
-.ccap{position:absolute;left:0;right:0;bottom:15vh;z-index:3;text-align:center;padding:0 24px;opacity:0;visibility:hidden;will-change:opacity,transform;pointer-events:none}
-.ccap-n{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.32em;color:var(--gold-2)}
-.ccap p{font-family:var(--serif);font-size:clamp(24px,4.2vw,38px);font-weight:900;line-height:1.4;color:#fff;margin-top:13px;text-shadow:0 2px 34px rgba(0,0,0,.85)}
-.cosmos-arrival{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;opacity:0;visibility:hidden;will-change:opacity,transform;pointer-events:none}
-.cosmos-arrival-name{font-family:var(--serif);font-size:clamp(46px,8vw,92px);font-weight:900;letter-spacing:.1em;color:#fff;text-shadow:0 0 48px rgba(236,210,138,.5),0 0 120px rgba(236,210,138,.28)}
-.cosmos-arrival-en{margin-top:16px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.44em;color:rgba(242,226,175,.88)}
-.cosmos-hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:11px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.3em;color:var(--ink-2);white-space:nowrap;pointer-events:none;will-change:opacity}
-.cosmos-hint-line{width:1px;height:44px;background:linear-gradient(180deg,var(--gold-2),transparent);transform-origin:top;animation:cosmosDrop 2.2s ease-in-out infinite}
-@keyframes cosmosDrop{0%{transform:scaleY(.3);opacity:.4}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.3);opacity:.4}}
-.cosmos-rail{position:absolute;left:24px;right:24px;bottom:22px;z-index:3;display:flex;align-items:center;gap:16px;pointer-events:none}
-.cosmos-count{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.22em;color:var(--ink-2);white-space:nowrap}
-.cosmos-count b{color:var(--gold-2);font-weight:600}
-.cosmos-count i{font-style:normal;margin:0 7px;color:var(--ink-3)}
-.cosmos-track{flex:1;height:2px;background:rgba(255,255,255,.08)}
-.cosmos-fill{display:block;height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-2));transform:scaleX(0);transform-origin:left center;will-change:transform}
-/* reduced motion / no pin: static stage, every line readable in flow */
-.cosmos.reduced{height:auto}
-.cosmos.reduced .cosmos-stage{position:relative;height:auto;min-height:100svh;padding:120px 0 84px}
-.cosmos.reduced .cosmos-title{position:relative;inset:auto;opacity:1!important;visibility:visible!important;transform:none!important}
-.cosmos.reduced .ccap{position:relative;inset:auto;opacity:1!important;visibility:visible!important;transform:none!important;margin-top:30px}
-.cosmos.reduced .cosmos-arrival{position:relative;inset:auto;opacity:1!important;visibility:visible!important;transform:none!important;margin-top:44px}
-.cosmos.reduced .cosmos-hint{display:none}
-@media (max-width:760px){
-.cosmos{height:440vh}
-.ccap{bottom:17vh;padding:0 20px}
-.cosmos-rail{left:20px;right:20px;bottom:18px}
-.cosmos-hint{bottom:52px}
-}
-@media (prefers-reduced-motion: reduce){
-.cosmos-hint-line{animation:none}
-}
-/* ---------- manifesto: first body act after arrival ---------- */
-.manifesto{padding:118px 0 104px;position:relative}
-.manifesto-lede{font-family:var(--serif);font-size:clamp(27px,4.1vw,42px);font-weight:900;line-height:1.5;letter-spacing:.01em;color:#fff;max-width:21em;text-shadow:0 2px 34px rgba(0,0,0,.6)}
-.manifesto-body{margin-top:24px;color:var(--ink-2);font-size:16.5px;max-width:37em;text-shadow:0 1px 22px rgba(0,0,0,.65)}
-.manifesto-body strong{color:#fff}
-.manifesto-btns{justify-content:flex-start;margin-top:36px}
-.manifesto .hero-facts{justify-content:flex-start;margin-top:48px}
-.manifesto .loop{margin-left:0;margin-right:0}
-@media (max-width:760px){
-.manifesto{padding:84px 0 76px}
-.manifesto-btns .btn{flex:1 1 100%}
-}
-</style>
-<noscript><style>
-.cosmos{height:auto}
-.cosmos-stage{position:relative;height:auto;padding:120px 0 84px}
-.cosmos-title{position:relative;inset:auto}
-.ccap{position:relative;inset:auto;opacity:1;visibility:visible;margin-top:30px}
-.cosmos-arrival{position:relative;inset:auto;opacity:1;visibility:visible;margin-top:44px}
-.cosmos-hint,.cosmos-rail{display:none}
-</style></noscript>
-<section class="cosmos" id="cosmos" aria-label="进入长庚星的宇宙">
-<div class="cosmos-stage" id="cosmos-stage">
-<div class="cosmos-title" id="cosmos-title">
-<span class="cosmos-kicker">企业 AI 落地服务 · FDE 模式</span>
-<h1>长庚智能</h1>
-<p class="cosmos-sub">让 AI 真正进入企业的每一个工作流程。</p>
-<p class="cosmos-en">From AI Potential to Business Reality.</p>
-</div>
+  <section class="section section-dark demo-section" id="demo" aria-labelledby="demo-title"><div class="wrap demo-grid">
+    <div class="demo-copy"><p class="kicker">05 / 技术原型与交互演示</p><h2 id="demo-title">直接体验 AI 如何处理一个业务问题。</h2><p>以下知识问答、询盘解析和情报整理由页面内置示例逻辑驱动。输入内容只在当前浏览器内做简单文本匹配与整理，不连接企业系统、不调用模型、不上传数据，也不是客户案例或生产后台。</p><div class="demo-disclaimer"><strong>模拟数据说明</strong><br />本演示环境使用模拟数据与本地规则，不代表真实来源、实时监控、模型能力、实际准确率或已交付成果。</div><noscript><p class="demo-disclaimer">启用 JavaScript 后可运行本地交互演示；不启用时，上述方案说明仍可正常阅读。</p></noscript></div>
+    <div class="demo-window" aria-label="长庚智能本地演示沙盒"><div class="demo-window-head"><strong>业务流程演示沙盒</strong><span class="demo-badge">LOCAL · SIMULATED</span></div>
+      <div class="demo-tabs" role="group" aria-label="选择演示类型"><button class="demo-tab" type="button" aria-pressed="true" data-panel="demo-kb">知识问答</button><button class="demo-tab" type="button" aria-pressed="false" data-panel="demo-trade">询盘解析</button><button class="demo-tab" type="button" aria-pressed="false" data-panel="demo-radar">情报整理</button></div>
+      <section class="demo-panel" id="demo-kb" aria-labelledby="demo-kb-title"><p class="demo-label" id="demo-kb-title">示例资料：虚构产品说明 · 本地预置</p><label class="demo-label" for="kb-input">输入一个问题（内容仅在本地处理）</label><div class="demo-input-row"><input id="kb-input" class="demo-input" maxlength="160" placeholder="例如：如何开始设备保养？" value="如何开始设备保养？" /><button class="demo-action" type="button" id="kb-run">模拟检索</button></div><p class="demo-hint">预置资料：虚构产品说明。回答将附模拟出处；资料未覆盖的问题会明确提示。</p><div class="demo-result" id="kb-result" aria-live="polite">等待你运行本地模拟检索。</div></section>
+      <section class="demo-panel" id="demo-trade" aria-labelledby="demo-trade-title" hidden><p class="demo-label" id="demo-trade-title">示例询盘：虚构文本 · 不发送</p><label class="demo-label" for="trade-input">粘贴一段询盘（内容仅在本地处理）</label><textarea id="trade-input" class="demo-input demo-textarea" maxlength="500">Hello, please quote 20 units of Model A, delivery to Hamburg. Could you confirm the lead time?</textarea><button class="demo-action" type="button" id="trade-run">提取模拟询盘信息</button><div class="demo-result" id="trade-result" aria-live="polite">运行后显示结构化字段与人工确认事项。</div></section>
+      <section class="demo-panel" id="demo-radar" aria-labelledby="demo-radar-title" hidden><p class="demo-label" id="demo-radar-title">示例来源：虚构条目 · 非实时信息</p><label class="demo-label" for="radar-input">粘贴一段公开信息摘要（内容仅在本地处理）</label><textarea id="radar-input" class="demo-input demo-textarea" maxlength="500" placeholder="粘贴一段待整理的行业信息…">示例：某地区发布新的制造业设备更新政策，企业可关注申报条件与时间安排。</textarea><button class="demo-action" type="button" id="radar-run">整理模拟情报</button><div class="demo-result" id="radar-result" aria-live="polite">运行后显示摘要、来源状态和判断依据。</div></section>
+    </div>
+  </div></section>
 
-<div class="ccap" data-ccap="0"><span class="ccap-n">JOURNEY · 01</span><p>探索企业复杂的业务流程</p></div>
-<div class="ccap" data-ccap="1"><span class="ccap-n">JOURNEY · 02</span><p>连接企业数据与现有系统</p></div>
-<div class="ccap" data-ccap="2"><span class="ccap-n">JOURNEY · 03</span><p>构建真正可执行的 AI Agent</p></div>
-<div class="ccap" data-ccap="3"><span class="ccap-n">JOURNEY · 04</span><p>将 AI 部署到生产环境</p></div>
-<div class="ccap" data-ccap="4"><span class="ccap-n">JOURNEY · 05</span><p>持续优化并创造业务价值</p></div>
+  <section class="section section-dark architecture-section" id="architecture" aria-labelledby="architecture-title"><div class="wrap">
+    <div class="section-head"><span class="section-index">06 / 技术架构</span><div><p class="kicker">从模型调用到生产环境</p><h2 id="architecture-title">让数据、模型、业务系统与人协同工作。</h2><p class="section-intro">一套企业 AI 系统通常由业务入口、数据与检索、模型与工作流、现有系统以及权限运维共同组成。按场景选用模块，不把名词清单当作方案。</p></div></div>
+    <div class="architecture-map" aria-label="企业 AI 系统协作架构"><div class="arch-layer"><span class="arch-index">01</span><div><strong>业务入口</strong><small>员工 · 客户 · 管理人员</small></div></div><div class="arch-flow" aria-hidden="true">↓</div><div class="arch-layer"><span class="arch-index">02</span><div><strong>数据与检索</strong><small>文档解析 · 数据库 · RAG 检索</small></div><span class="arch-tag">授权范围与数据边界</span></div><div class="arch-flow" aria-hidden="true">↓</div><div class="arch-layer arch-layer-main"><span class="arch-index">03</span><div><strong>智能编排</strong><small>LLM 大语言模型 · Agent 智能体 · 自动化工作流</small></div><span class="arch-tag">任务拆解与人工审批</span></div><div class="arch-flow" aria-hidden="true">↓</div><div class="arch-layer"><span class="arch-index">04</span><div><strong>业务执行</strong><small>企业 API · CRM / ERP · 邮件与外部工具</small></div><span class="arch-tag">调用权限与异常处理</span></div><div class="arch-flow" aria-hidden="true">↓</div><div class="arch-layer"><span class="arch-index">05</span><div><strong>运行保障</strong><small>身份权限 · 日志审计 · 部署监控 · 维护迭代</small></div></div></div>
+    <p class="architecture-note">数据库与数据处理、访问控制、部署和监控需结合企业现状设计。具体产品、供应商与安全措施以项目评估和合同约定为准。</p>
+  </div></section>
+  <section class="section section-white" id="process" aria-labelledby="process-title"><div class="wrap">
+    <div class="section-head"><span class="section-index">07 / 合作流程</span><div><p class="kicker">范围、责任和成果逐步明确</p><h2 id="process-title">每个项目从业务问题开始，以可运行的系统结束。</h2><p class="section-intro">每一阶段都有清晰的沟通内容和阶段成果；是否进入下一阶段，由双方根据条件与验证结果共同决定。</p></div></div>
+    <div class="process-list">
+      <article class="process-row"><span class="process-count">01</span><h3>需求沟通</h3><p><b>一起讨论</b>业务目标、使用角色与主要痛点。</p><p><b>阶段成果</b>需求摘要与后续沟通重点。</p></article>
+      <article class="process-row"><span class="process-count">02</span><h3>业务诊断</h3><p><b>一起梳理</b>流程步骤、资料流向、异常情况和错误代价。</p><p><b>阶段成果</b>流程现状、机会点和可行性判断。</p></article>
+      <article class="process-row"><span class="process-count">03</span><h3>方案确认</h3><p><b>一起明确</b>数据与接口条件、职责、边界和风险。</p><p><b>阶段成果</b>书面范围、排期建议与验收口径。</p></article>
+      <article class="process-row"><span class="process-count">04</span><h3>原型验证</h3><p><b>一起验证</b>用授权样本检查关键交互与结果质量。</p><p><b>阶段成果</b>可评审原型、问题清单与调整建议。</p></article>
+      <article class="process-row"><span class="process-count">05</span><h3>系统开发与集成</h3><p><b>工程实施</b>开发约定功能，接入经确认的数据与系统。</p><p><b>阶段成果</b>测试版本、接口说明和验收记录。</p></article>
+      <article class="process-row"><span class="process-count">06</span><h3>部署上线</h3><p><b>协同上线</b>按约定环境部署，安排权限、日志与使用交接。</p><p><b>阶段成果</b>可运行系统、使用说明与责任边界。</p></article>
+      <article class="process-row"><span class="process-count">07</span><h3>持续优化</h3><p><b>持续复盘</b>根据运行反馈和流程变化评估改进项。</p><p><b>阶段成果</b>问题记录、优化建议与后续计划。</p></article>
+    </div><p class="process-boundary">具体交付、项目周期、运维响应、数据移交与删除方式需结合条件，在书面方案和合同中明确。</p>
+  </div></section>
 
-<div class="cosmos-arrival" id="cosmos-arrival">
-<div class="cosmos-arrival-name">长庚智能</div>
-<div class="cosmos-arrival-en">CHANGGENG INTELLIGENCE</div>
-</div>
+  <section class="section section-dark" id="about" aria-labelledby="about-title"><div class="wrap about-layout"><div><p class="kicker">08 / 关于长庚智能</p><h2 id="about-title">让 AI 真正进入中小企业的业务流程。</h2></div><div class="about-copy"><p>长庚智能是一家面向中小企业的综合型 AI 技术服务公司，提供 AI 咨询、定制开发、系统集成、部署运维与持续优化服务。</p><p>我们关注 AI 在真实业务环境中的运行效果，将模型能力、企业数据与现有业务系统连接起来，构建可运行、可管理、可持续优化的 AI 系统。采用 FDE（前沿部署工程）方式深入业务场景，从问题定义、原型验证到上线交付，与实际使用者共同推进。</p><p>是否适合使用 AI、选用何种模型与部署方式，需要根据数据条件、接口权限、运行成本和错误代价判断。页面演示均为本地模拟，不构成客户案例或成果证明。</p><div class="about-status"><strong>主体与签约信息：</strong>正式签约主体、登记状态与开票信息，请在合作前依据最新登记文件核验，并以合同为准。</div></div></div></section>
 
-<div class="cosmos-hint" id="cosmos-hint" aria-hidden="true"><span>向下滚动 · 穿越星空</span><span class="cosmos-hint-line"></span></div>
+  <section class="section section-light" id="faq" aria-labelledby="faq-title"><div class="wrap"><div class="section-head"><span class="section-index">补充 / 常见问题</span><div><p class="kicker">先把顾虑说清楚</p><h2 id="faq-title">合作前，通常需要确认这些事。</h2></div></div>
+    <div class="faq-list">
+      <details><summary>没有技术团队，可以使用吗？</summary><p>可以讨论。长庚负责约定范围内的工程实施和交接，客户仍需指定业务、资料负责人和日常使用人。培训、维护范围及响应方式需写入具体方案。</p></details>
+      <details><summary>能接入正在使用的软件吗？</summary><p>先核对软件接口、授权条件、数据格式和供应商限制。无法获得接口或授权时，可能需要调整方案或不做该项集成，不承诺所有系统都能接入。</p></details>
+      <details><summary>企业数据如何处理？会被用于模型训练吗？</summary><p>取决于模型服务、账户配置、部署位置与合同条款。立项前应明确数据去向、处理方、保留时间、访问权限和训练用途；未确认前不作绝对承诺。</p></details>
+      <details><summary>是否支持私有化部署？</summary><p>需结合数据敏感级别、基础设施、模型能力、运维人员和预算评估。可行后再明确硬件、软件、维护责任和限制，不把私有化作为默认承诺。</p></details>
+      <details><summary>项目需要多长时间？</summary><p>诊断后再给排期。数据质量、接口、需求范围、审批和客户配合都会影响周期；页面不承诺统一的固定交付天数。</p></details>
+      <details><summary>项目效果如何验收？</summary><p>试点前共同确定任务样本、比较基线、指标口径、人工复核方式和通过条件。指标因场景而异，不用未经验证的通用准确率代替项目验收。</p></details>
+      <details><summary>后期由谁维护？</summary><p>部署、模型或接口变更、资料更新、故障响应和培训范围应在合同中明确。超出约定的新增流程或系统需要另行评估。</p></details>
+      <details><summary>合作结束后，数据怎么处理？</summary><p>应在合同中明确导出格式、移交期限、备份范围和删除方式。实际删除能力还受服务商与基础设施影响，签约前逐项确认并留存记录。</p></details>
+      <details><summary>我们在徐州以外，可以合作吗？</summary><p>可以先沟通需求和实施方式。是否需要现场诊断、远程支持或其他安排，取决于流程复杂度、数据条件和项目范围。</p></details>
+    </div>
+  </div></section>
 
-<div class="cosmos-rail" aria-hidden="true">
-<span class="cosmos-count"><b id="cosmos-cur">启程</b><i>·</i><span id="cosmos-stage-name">浩瀚星空</span></span>
-<span class="cosmos-track"><span class="cosmos-fill" id="cosmos-fill"></span></span>
-</div>
-
-</div>
-</section>
-
-<!-- MANIFESTO : first body act, right after arrival at Chang Geng -->
-<section class="manifesto" id="manifesto">
-<div class="wrap">
-<span class="label" data-reveal>抵达长庚 · 我们的做法</span>
-<p class="manifesto-lede" data-reveal style="--d:.06s">我们不卖软件。我们派工程师到您的业务现场，把 AI 做进具体的流程里。</p>
-<p class="manifesto-body" data-reveal style="--d:.12s">先看流程卡在哪——哪个环节最耗人、最容易出错——就在那个环节把 AI 用起来。<strong>一个小场景，2–4 周出效果</strong>，先看值不值，再谈下一个。</p>
-<div class="hero-btns manifesto-btns" data-reveal style="--d:.18s">
-<a class="btn btn-gold" href="#contact">说说你最耗人的环节</a>
-<a class="btn btn-line" href="#demo">先看在线样板 <span class="arr">→</span></a>
-</div>
-<div class="hero-facts" data-reveal style="--d:.26s">
-<div><b>2–4<em>周</em></b>单场景交付见效</div>
-<div><b>1<em>个场景</em></b>先跑通，再扩展</div>
-<div><b>驻场<em>交付</em></b>工程师进现场干活</div>
-</div>
-<aside class="loop" aria-label="FDE 工作方式" data-reveal style="--d:.4s">
-<div class="loop-head"><h3>FDE 是怎么干活的</h3><span>FORWARD DEPLOYED ENGINEER · 前线部署工程师</span></div>
-<div class="loop-grid">
-<div class="loop-step"><span class="loop-n">01</span><b>工程师进现场</b><span>不是销售来讲 PPT，是写代码的人坐到你的业务旁边，先把流程摸透。</span></div>
-<div class="loop-step"><span class="loop-n">02</span><b>只挑一个场景下手</b><span>选最耗人、最易错、对经营影响最大的那个环节，不贪大求全。</span></div>
-<div class="loop-step"><span class="loop-n">03</span><b>用你的真实数据做</b><span>拿你自己的产品资料、单据、问题来搭，跑通了再上线，不拿演示数据糊弄。</span></div>
-<div class="loop-step"><span class="loop-n">04</span><b>按实测效果验收</b><span>省了多少时间、答对了多少，试点前后各测一周，数字说话。</span></div>
-</div>
-<p class="loop-foot">在现场做通的东西会沉淀成标准服务包——下一家同行企业，直接复用，不用从零再来。</p>
-</aside>
-</div>
-</section>
-
-<style>
-.journey{position:relative}
-.journey-stage{position:relative;padding:110px 0 30px}
-.jcap{max-width:1200px;margin:0 auto 76px;padding:0 24px}
-.jcap-k{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.32em;color:var(--gold)}
-.jcap-h{font-family:var(--serif);font-size:clamp(30px,4.6vw,46px);font-weight:900;line-height:1.35;color:#fff;margin:16px 0 14px}
-.jcap-p{color:var(--ink-2);font-size:16.5px;max-width:35em}
-.jcap-p strong{color:#fff}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
-.flow-step{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;border:1px solid var(--line-2);border-radius:999px;padding:9px 15px;color:var(--ink-2);transition:border-color .3s,color .3s,background .3s;white-space:nowrap}
-.flow-step.on{border-color:rgba(211,171,85,.75);color:var(--gold-2);background:rgba(211,171,85,.09)}
-.flow-arr{color:var(--ink-3);font-size:13px}
-.jcap-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-.journey-outro{padding:118px 0 126px;border-top:1px solid var(--line)}
-.scene{background:rgba(10,13,28,.82);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
-.jrail,.jhint{display:none}
-/* live mode: tall track + sticky stage, captions crossfade with scroll */
-.journey.live{height:540vh}
-.journey.live .journey-stage{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden}
-.journey.live .journey-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 92% at 50% 38%,transparent 52%,rgba(3,4,16,.62));pointer-events:none}
-.journey.live .jcap{position:absolute;left:0;right:0;bottom:11vh;margin:0 auto;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform;z-index:2}
-.journey.live .jcap-h,.journey.live .jcap-p{text-shadow:0 2px 34px rgba(0,0,0,.75)}
-.journey.live .jcap.on a{pointer-events:auto}
-.journey.live .jrail{display:block;position:absolute;inset:0;z-index:3;pointer-events:none}
-.jrail-count{position:absolute;left:24px;bottom:24px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.22em;color:var(--ink-2)}
-.jrail-count b{color:var(--gold-2);font-weight:600}
-.jrail-count i{font-style:normal;margin:0 7px;color:var(--ink-3)}
-.jrail-count .jn{color:var(--ink-3);letter-spacing:.18em}
-.jrail-track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.07)}
-.jrail-fill{height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-2));transform:scaleX(0);transform-origin:left center}
-.jrail-dots{position:absolute;right:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:15px}
-.jdot{width:6px;height:6px;border-radius:50%;border:1px solid rgba(211,171,85,.65);transition:background .3s,height .3s,border-radius .3s}
-.jdot.on{background:var(--gold-2);height:20px;border-radius:3px}
-.journey.live .jhint{display:flex;position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;flex-direction:column;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.3em;color:var(--ink-2);transition:opacity .4s;pointer-events:none}
-.jhint .hline{width:1px;height:44px;background:linear-gradient(180deg,var(--gold-2),transparent);animation:jdrop 2.2s ease-in-out infinite;transform-origin:top}
-@keyframes jdrop{0%{transform:scaleY(.3);opacity:.4}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.3);opacity:.4}}
-@media (max-width:760px){
-.journey.live{height:400vh}
-.journey.live .jcap{bottom:12vh}
-.jrail-dots{display:none}
-.jrail-count{left:20px;bottom:20px}
-.jcap-p{font-size:15.5px}
-}
-@media (prefers-reduced-motion: reduce){
-.jhint .hline{animation:none}
-.flow-step{transition:none}
-}
-</style>
-<style>
-/* ---------- mobile design (<=760px): its own layout, tuned for one-handed
-   portrait reading — not a scaled-down desktop ---------- */
-@media (max-width:760px){
-.sec{padding:72px 0}
-.wrap{padding:0 20px}
-.hero-in{padding:64px 0 0}
-.hero h1{font-size:clamp(34px,9.6vw,41px);line-height:1.28}
-.hero-lede{font-size:16px;line-height:1.8}
-.hero-btns{gap:10px}
-.hero-btns .btn{flex:1 1 100%;min-height:54px}
-.hero-facts{gap:12px 28px;margin-top:42px}
-.loop{margin-top:52px;border-radius:18px}
-.journey.live .jcap{bottom:13vh;padding:0 20px}
-.jcap-h{font-size:clamp(25px,7.4vw,30px);line-height:1.4}
-.jcap-p{font-size:15px;line-height:1.85}
-.jcap-k{letter-spacing:.24em}
-.flow{gap:6px;margin-top:20px}
-.flow-step{padding:8px 11px;font-size:10.5px}
-.jcap-cta{gap:10px}
-.jcap-cta .btn{flex:1 1 100%;min-height:54px}
-.journey-outro{padding:84px 0 88px}
-.scene{border-radius:18px}
-.scene-media{aspect-ratio:4/3}
-.scene-body{padding:22px 20px 20px}
-.scene-specs{flex-direction:column;gap:7px}
-.scene-specs div + div{border-left:none;padding-left:0}
-.form{padding:24px 20px}
-.form input,.form select,.form textarea{font-size:16px;padding:13px 14px}
-.contact-card{padding:24px 20px}
-.statement{padding:96px 0}
-.modal-body{padding:24px 20px 28px}
-.cap{grid-template-columns:44px 1fr;padding:20px 0}
-.demo-item{padding:17px 18px}
-.chat-body{padding:16px}
-}
-</style>
-<!-- JOURNEY : SCENE 01-06, the body chapters (pinned scrollytelling) -->
-<section class="journey" id="journey" aria-label="沉浸叙事：从复杂系统到智能生产">
-<div class="journey-stage">
-
-<div class="jcap" data-cap="0">
-<span class="jcap-k">SCENE 01 · THE COMPLEXITY</span>
-<h3 class="jcap-h">复杂，是企业的日常</h3>
-<p class="jcap-p">产品资料在一个系统里，客户问题在另一个群里，老师傅的经验在脑子里。<strong>系统、数据、流程彼此分散</strong>——这是我们进场时最常见的样子。</p>
-</div>
-
-<div class="jcap" data-cap="1">
-<span class="jcap-k">SCENE 02 · THE CONNECTION</span>
-<h3 class="jcap-h">先把系统连起来</h3>
-<p class="jcap-p">用数据管道和 API 把散落的系统、文档与知识库接通，<strong>信息开始在它们之间流动</strong>，而不是靠人来回搬运、反复核对。</p>
-</div>
-
-<div class="jcap" data-cap="2">
-<span class="jcap-k">SCENE 03 · THE INTELLIGENCE</span>
-<h3 class="jcap-h">然后，让 AI 进入核心</h3>
-<p class="jcap-p">Agent 接到任务后自己拆解、查资料、调用工具、执行，再把结果带回来——<strong>每一步都留痕、可核对</strong>，不是黑箱里变魔术。</p>
-<div class="flow" aria-hidden="true">
-<span class="flow-step">INPUT · 输入</span><span class="flow-arr">→</span>
-<span class="flow-step">REASONING · 推理</span><span class="flow-arr">→</span>
-<span class="flow-step">TOOLS · 工具</span><span class="flow-arr">→</span>
-<span class="flow-step">EXECUTION · 执行</span><span class="flow-arr">→</span>
-<span class="flow-step">RESULT · 结果</span>
-</div>
-</div>
-
-<div class="jcap" data-cap="3">
-<span class="jcap-k">SCENE 04 · THE ENGINEERING</span>
-<h3 class="jcap-h">拼成生产级系统</h3>
-<p class="jcap-p">演示谁都能做，能长期跑的系统要拼齐七块：<strong>模型、企业数据、API、工作流、权限、安全、监控</strong>。缺一块，上线就出事。</p>
-</div>
-
-<div class="jcap" data-cap="4">
-<span class="jcap-k">SCENE 05 · THE EXECUTION</span>
-<h3 class="jcap-h">进入真实业务流程</h3>
-<p class="jcap-p">问答 Agent 查着你自己的资料回答，询盘 Agent 起草回复，雷达 Agent 盯着外部信息——<strong>在业务系统里协同干活</strong>，人去做只有人能做的事。</p>
-</div>
-
-<div class="jcap" data-cap="5">
-<span class="jcap-k">SCENE 06 · THE IMPACT</span>
-<h3 class="jcap-h">复杂，变清晰</h3>
-<p class="jcap-p">系统连通、流程跑顺，原本散乱的网络变得有序。效果不靠口号：<strong>试点前后各测一周</strong>，响应时长、节省工时、答对率，数字摆出来验收。</p>
-</div>
-
-<div class="jrail" aria-hidden="true">
-<div class="jrail-dots"><span class="jdot"></span><span class="jdot"></span><span class="jdot"></span><span class="jdot"></span><span class="jdot"></span><span class="jdot"></span></div>
-<div class="jrail-count"><b id="jcur">01</b><i>/</i>06<span class="jn" id="jname" style="margin-left:14px">THE COMPLEXITY</span></div>
-<div class="jrail-track"><div class="jrail-fill" id="jfill"></div></div>
-</div>
-<div class="jhint" aria-hidden="true"><span>向下滚动</span><span class="hline"></span></div>
-
-</div>
-</section>
-
-<!-- SCENE 07 : exit the digital space into a clean brand area -->
-<section class="journey-outro" id="outro" aria-label="下一步：从一个场景开始">
-<div class="wrap">
-<span class="jcap-k" data-reveal>SCENE 07 · THE NEXT STEP</span>
-<h2 class="jcap-h" data-reveal style="--d:.08s">从一个场景开始</h2>
-<p class="jcap-p" data-reveal style="--d:.16s">不用一次全改。先挑最耗人的那一个环节，<strong>2–4 周跑通</strong>，再谈下一个。</p>
-<div class="jcap-cta" data-reveal style="--d:.24s">
-<a class="btn btn-gold" href="#contact">说说你最耗人的环节</a>
-<a class="btn btn-line" href="#scenes">看三个现成场景 <span class="arr">→</span></a>
-</div>
-</div>
-</section>
-
-<!-- PRINCIPLES -->
-<div class="strip">
-<div class="wrap strip-in">
-<div class="strip-item" data-reveal><span class="n">— 01</span><b>范围先定清</b><span>开始前把周期、交付物和验收标准写清楚，做起来不跑偏、不变样。</span></div>
-<div class="strip-item" data-reveal style="--d:.07s"><span class="n">— 02</span><b>先试点，后扩展</b><span>先做一个场景，见效再往下走，决策压力小。</span></div>
-<div class="strip-item" data-reveal style="--d:.14s"><span class="n">— 03</span><b>效果可验证</b><span>每个项目以实测数据验收，指标事先约定、白纸黑字。</span></div>
-<div class="strip-item" data-reveal style="--d:.21s"><span class="n">— 04</span><b>数据不绑架</b><span>你的数据只用于你自己的业务；合同到期完整交还，不拿数据卡客户。</span></div>
-</div>
-</div>
-
-<!-- WHAT IS FDE -->
-<section class="sec" id="fde">
-<div class="wrap">
-<div class="fde-grid">
-<div data-reveal>
-<span class="label">为什么是 FDE</span>
-<h2 class="serif-h">软件买回去用不起来，<br />问题从来不在软件。</h2>
-<div class="body">
-<p>这两年很多企业买过 AI 工具、试过通用软件，最后又放下了。不是工具不行，是<strong>没人帮他们把工具接到自己的活儿上</strong>：通用大模型不懂你的产品和行话，通用软件不理解你的流程，企业自己又养不起一个技术团队。</p>
-<p>FDE 是国际上已经跑通的解法——由美国数据公司 Palantir 首创：<strong>不把软件扔给客户，而是派工程师进入真实业务</strong>，和一线人员一起把技术做进流程，用实际效果而不是演示效果说话。近两年，头部 AI 企业都在采用这种做法。</p>
-<p>长庚智能把这套打法用到徐州本地市场：服务对象就是<strong>几十人到几百人、生意已经跑起来、每天有大量重复信息处理工作</strong>的中小企业。工程师贴身服务，先从一个场景做起、快速交付。</p>
-</div>
-</div>
-<div class="vs" role="table" aria-label="交付方式对比" data-reveal style="--d:.12s">
-<div class="vs-row"><div class="who">通用软件厂商</div><div class="what">卖标准化软件，年费制、功能冗余，买回去自己摸索。</div></div>
-<div class="vs-row"><div class="who">大型集成商</div><div class="what">整体方案打包实施，起步价高、周期动辄数月到半年。</div></div>
-<div class="vs-row"><div class="who">个人外包</div><div class="what">按需求写代码，但没有验收标准、交付即结束。</div></div>
-<div class="vs-row us"><div class="who">长庚智能</div><div class="what"><strong>工程师贴身服务，交付能直接用的成果</strong>；2–4 周见效，以实测数据验收，后续持续陪跑迭代。</div></div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- VISUAL STORYTELLING -->
-<figure class="visual" style="margin:0">
-<img id="visual-img" src="images/visual.webp" alt="金色粒子流在深黑背景上汇成一道光带" loading="lazy" />
-<div class="visual-in">
-<div class="wrap">
-<blockquote data-reveal>技术不该停在演示里——<br />它要在你的业务里，一天一天地跑。</blockquote>
-<figcaption>LIVE SYSTEMS · 长庚自研系统持续运行中</figcaption>
-</div>
-</div>
-</figure>
-
-<!-- SCENARIOS -->
-<section class="sec" id="scenes">
-<div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="label">精选服务 · 三个场景</span>
-<h2>现成的场景，拿来就能用</h2>
-<p>三个场景用的都是我们已经在自己业务里跑通的技术，搬到企业场景里做适配，不是从零摸索。可以单独立项，也可以从最痛的一个开始，跑顺了再接下一个——共用同一套数据管道，不重复建设。点开任意一个，看完整的交付内容与规格。</p>
-</div>
-<div class="scene-grid">
-<article class="scene" data-reveal>
-<div class="scene-media"><img src="images/scene-kb.webp" alt="散落的文档被金色丝线连接成有序网络的抽象视觉" loading="lazy" /></div>
-<div class="scene-body">
-<span class="cat">SCENE 01 · 知识管理</span>
-<h3>企业知识库与智能问答</h3>
-<p class="pain">内部的知识，找不到</p>
-<p class="desc">产品手册、制度文件、老师傅的经验散落各处，新员工上手慢，同样的老问题反复有人问，经验留不住。把资料系统梳理一遍，建成一个能直接问的问答系统。</p>
-<div class="scene-meta">
-<dl class="scene-specs">
-<div><dt>交付周期</dt><dd>约 2–3 周</dd></div>
-<div><dt>适合</dt><dd>产品线多 · 新人培训频繁</dd></div>
-</dl>
-<button class="detail-btn" type="button" data-open-scene="kb">查看详情 <span class="arr">→</span></button>
-</div>
-</div>
-</article>
-<article class="scene" data-reveal style="--d:.08s">
-<div class="scene-media"><img src="images/scene-trade.webp" alt="金色光点组成的世界地图与跨洲航线抽象视觉" loading="lazy" /></div>
-<div class="scene-body">
-<span class="cat">SCENE 02 · 外贸业务</span>
-<h3>外贸询盘与单据处理</h3>
-<p class="pain">对外沟通，耗人力</p>
-<p class="desc">询盘回复慢、英文单据一份份人工整理，旺季积压、拖久了就丢单。这个场景专治业务员的重复劳动，让人去做只有人能做的事。</p>
-<div class="scene-meta">
-<dl class="scene-specs">
-<div><dt>交付周期</dt><dd>约 3 周</dd></div>
-<div><dt>适合</dt><dd>外贸企业 · 工贸一体</dd></div>
-</dl>
-<button class="detail-btn" type="button" data-open-scene="trade">查看详情 <span class="arr">→</span></button>
-</div>
-</div>
-</article>
-<article class="scene" data-reveal style="--d:.16s">
-<div class="scene-media"><img src="images/radar.webp" alt="深夜星空下，一颗金色的长庚星在远山之上亮起" loading="lazy" /></div>
-<div class="scene-body">
-<span class="cat">SCENE 03 · 情报监测</span>
-<h3>行业情报雷达</h3>
-<p class="pain">外部的信息，盯不住</p>
-<p class="desc">招投标信息、竞品动态、能申的补贴政策，靠专人天天刷网页，漏一条就可能错过机会。让系统替你盯，重要的事不过夜。</p>
-<div class="scene-meta">
-<dl class="scene-specs">
-<div><dt>交付周期</dt><dd>约 1–2 周</dd></div>
-<div><dt>适合</dt><dd>政策 · 招投标敏感型企业</dd></div>
-</dl>
-<button class="detail-btn" type="button" data-open-scene="radar">查看详情 <span class="arr">→</span></button>
-</div>
-</div>
-</article>
-</div>
-</div>
-</section>
-
-<!-- CAPABILITIES -->
-<section class="sec" id="caps" style="padding-top:24px">
-<div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="label">能力清单</span>
-<h2>七项能力，都是现在就能交付的</h2>
-<p>不自研大模型——模型迭代太快，自研既跟不上也没必要。我们调用国内已备案的成熟模型服务，把精力放在数据质量、流程适配和交付效果上。模型随时可换，沉淀下来的企业数据和对流程的理解换不走。</p>
-</div>
-<div class="cap-grid">
-<div class="cap" data-reveal><span class="cap-n">01</span><div><b>企业知识梳理与知识库搭建</b><span>把散、乱、重复、过期的资料清洗去重，按意思切分打标，建成能问、能查、能持续更新的知识库——这是所有 AI 应用上岗的前提。</span></div></div>
-<div class="cap" data-reveal style="--d:.05s"><span class="cap-n">02</span><div><b>带出处的智能问答（RAG）</b><span>检索增强问答：先查你自己的资料再回答，答案附原文出处；查不到就说查不到，杜绝一本正经地编。</span></div></div>
-<div class="cap" data-reveal><span class="cap-n">03</span><div><b>多源信息自动采集</b><span>对数十个公开信息源全自动抓取、去重，日夜运行；招投标、政策、竞品、行业动态，一有变化就触发。</span></div></div>
-<div class="cap" data-reveal style="--d:.05s"><span class="cap-n">04</span><div><b>数据清洗与完整性校验</b><span>残缺数据自动识别、自动重试，直到拿全才入库；来路说不清的信息明确标注，不当成确定的东西发出去。</span></div></div>
-<div class="cap" data-reveal><span class="cap-n">05</span><div><b>文档结构化提取</b><span>报价单、合同、单据、申报文件，关键字段自动提取成表格台账，逐项可核对、可追溯到原文。</span></div></div>
-<div class="cap" data-reveal style="--d:.05s"><span class="cap-n">06</span><div><b>翻译与业务草稿生成</b><span>询盘自动翻译分类，按企业产品资料生成回复与报价草稿；多语种内容处理，人工只需审核修改。</span></div></div>
-<div class="cap" data-reveal><span class="cap-n">07</span><div><b>工作流编排与定时推送</b><span>把采集、处理、审核、推送串成自动流水线：每日简报、异常提醒、定期汇总，准时送到手机和工作群，全程无人值守。</span></div></div>
-</div>
-<p class="cap-note" data-reveal><b>一条硬规矩：</b>交付给企业的每个数字，都要能说清是从哪里来的。数据不完整就不入库，来源说不清就明确标注——演示谁都能做，长期跑下来的记录做不了假。</p>
-</div>
-</section>
-
-<!-- PROOF -->
-<section class="sec proof-sec">
-<div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="label">工艺与底座</span>
-<h2>这些系统，我们自己已经在跑</h2>
-<p>长庚智能的核心技术底座由创始团队自主研发、持续运行。做没做过东西，打开系统看一眼就知道——以下系统随时可现场演示。</p>
-</div>
-<div class="proof-grid">
-<article class="proof-card" data-reveal>
-<h3>实时信息采集与智能分发系统</h3>
-<p>对数十个公开信息源全自动采集、去重与完整性校验，经 AI 翻译、提炼后按主题分发，并自动生成每日简报与每周专题简报，全程无人值守。</p>
-<div class="stat"><b>数千条</b><span>累计分发的结构化信息，一天不落</span></div>
-</article>
-<article class="proof-card" data-reveal style="--d:.08s">
-<h3>数据质量与验证看板</h3>
-<p>系统给出的每条记录都与真实结果自动比对，形成按来源统计的准确率档案。专门回答一个问题：系统给出的东西，到底准不准。</p>
-<div class="stat"><b>500+ 条</b><span>结构化记录逐条比对验证，准确率可查</span></div>
-</article>
-<article class="proof-card" data-reveal style="--d:.16s">
-<h3>上市公司信息结构化系统</h3>
-<p>将美国证券交易委员会（SEC）官方申报文件结构化为可检索的公司数据库，关键数据逐项标注日期、来源与原文链接。</p>
-<div class="stat"><b>逐项溯源</b><span>每一项数据可核验、可点开看原文</span></div>
-</article>
-</div>
-</div>
-</section>
-
-<!-- STEPS -->
-<section class="sec" id="steps">
-<div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="label">合作方式</span>
-<h2>四步走，每一步都有明确产出</h2>
-<p>试点期每周同步一次进展：完成了什么、卡在哪里、下一步做什么。交付后转入维护期，按季度提交运行小结，让你随时清楚进展到了哪一步。</p>
-</div>
-<div class="steps">
-<div class="step" data-reveal><span class="n">01</span><div class="when">STEP 01 · 诊断</div><h3>场景诊断</h3><p>驻场梳理流程和数据现状，锁定最耗人、最易错的那个环节，看清楚：能不能用 AI 解、大概能省下多少时间。</p><div class="out">产出：<b>场景诊断结论</b>，拆完你再决定做不做</div></div>
-<div class="step" data-reveal style="--d:.07s"><span class="n">02</span><div class="when">STEP 02 · 约 1 周</div><h3>原型试跑</h3><p>用你企业自己的真实数据搭出可用原型，小范围先跑起来，边跑边按一线人员的反馈调。</p><div class="out">产出：<b>可上手试用的原型</b>，不是演示视频</div></div>
-<div class="step" data-reveal style="--d:.14s"><span class="n">03</span><div class="when">STEP 03 · 1–2 周</div><h3>试点验收</h3><p>小范围正式上线，按事先约定的指标验收：响应时长、节省工时、答对率，试点前后对照着测。</p><div class="out">产出：<b>验收记录</b>，达不到约定效果可协商调整范围</div></div>
-<div class="step" data-reveal style="--d:.21s"><span class="n">04</span><div class="when">STEP 04 · 长期</div><h3>维护与扩展</h3><p>转入持续维护：管运维和小调整，季度运行小结；跑顺之后，再把下一个场景接上。</p><div class="out">产出：<b>季度运行小结</b> + 持续迭代，工作日响应</div></div>
-</div>
-</div>
-</section>
-
-<!-- DEMO -->
-<section class="sec" id="demo" style="padding-top:24px">
-<div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="label">在线体验</span>
-<h2>样板先行，眼见为实</h2>
-<p>长庚的第一个客户就是长庚自己——我们给自己公司搭的问答和雷达先跑起来，你点开就能上手试。正式体验站随官网上线同步开放，这里先放可交互的演示样板。</p>
-</div>
-<div class="demo-grid">
-<div class="demo-list" role="group" aria-label="体验入口" data-reveal>
-<button class="demo-item" type="button" data-demo="kb" aria-pressed="true"><b>知识库问答 · 演示 <span class="go">正在展示</span></b><span>右侧就是样板：点一个问题试试，看它怎么带出处回答、查不到怎么说。</span></button>
-<button class="demo-item" type="button" data-demo="radar" aria-pressed="false"><b>行业情报雷达 · 样例简报 <span class="go">查看</span></b><span>每天早上推到负责人手机上的简报长什么样，看一份样例。</span></button>
-<button class="demo-item" type="button" data-demo="trip" aria-pressed="false"><b>旅游攻略样板 · 即将上线 <span class="go">了解</span></b><span>我们正在打磨的消费端样板：按天数、人群、节奏现场拼行程，验证「从单子里长产品」的打法。</span></button>
-</div>
-<div data-reveal style="--d:.1s">
-<div class="chat" id="chat-box">
-<div class="chat-head"><span class="chat-dot"></span><b id="chat-title">长庚知识库助手 · 演示样板</b><span>样板数据</span></div>
-<div class="chat-body" id="chat-body"></div>
-<div class="chat-chips" id="chat-chips"></div>
-</div>
-<p class="demo-note">演示说明：以上为前端演示样板，问答内容来自预置的示例资料（产品手册节选），用来展示「带出处、不编答案」的回答方式；接入企业真实资料后的正式版随项目交付。</p>
-</div>
-</div>
-</div>
-</section>
-
-<!-- BRAND STATEMENT -->
-<section class="statement" id="statement">
-<div class="wrap">
-<svg class="star" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" fill="#d3ab55"/></svg>
-<p class="big" data-reveal>让徐州的中小企业，<br />用得上<span class="gold">真正的</span>人工智能。</p>
-<p class="sub" data-reveal style="--d:.12s">长庚，是黄昏时分最先亮起的那颗星。不喧哗，先把光给到——我们希望 AI 在你的企业里，也先从一个环节亮起来。</p>
-</div>
-</section>
-
-<!-- ABOUT -->
-<section class="sec" id="about" style="padding-top:16px">
-<div class="wrap">
-<div class="about-grid">
-<div data-reveal>
-<span class="label">关于长庚</span>
-<h2 class="serif-h">一家新公司，<br />和它为什么叫长庚。</h2>
-<div class="about-body">
-<p>「长庚」是金星在黄昏时的古称——天刚擦黑，它最先亮起来。不喧哗，也不耀眼，但一直在。我们 2026 年 11 月在徐州铜山筹备这家公司时选了这个名字：<strong>不追热点，先在一个具体的地方亮起来。</strong></p>
-<p>我们做这家公司的原因很具体：徐州和淮海经济区有大量几十到几百人的企业，生意已经跑起来，却每天被重复的信息处理拖住。他们不是不需要 AI，是<strong>没人帮他们把 AI 接到自己的活儿上</strong>。长庚只做这一件事——派工程师进现场，从一个场景开始接。</p>
-<p>公司由创始人刘宇恩全程负责诊断、开发与交付，<strong>不转包</strong>。核心技术底座由创始团队自主研发，已经在自己的业务里持续运行：先给自己用，跑通了，再给客户用。</p>
-</div>
-</div>
-<div class="about-side" data-reveal style="--d:.12s">
-<h3>现在走到哪了</h3>
-<div class="timeline">
-<div class="tl-row"><span class="st">已完成</span><div><b>技术底座先行</b><span>情报采集分发、数据质量验证、上市公司信息结构化三套系统自研完成并持续运行——本页「工艺与底座」一节可逐项看。</span></div></div>
-<div class="tl-row"><span class="st">进行中</span><div><b>公司注册办理中</b><span>徐州长庚智能科技有限公司正在办理注册，办公与注册地在铜山区智汇云谷 OPC 社区；正式上线以营业执照与备案为准。</span></div></div>
-<div class="tl-row"><span class="st">进行中</span><div><b>第一个客户是自己</b><span>长庚自己的知识库问答与行业情报雷达先跑起来——本页的在线体验，就是这套打法的样板。</span></div></div>
-<div class="tl-row"><span class="st next">下一步</span><div><b>首个企业试点</b><span>从徐州本地企业的一个场景开始交付，跑通后再沉淀成可复用的服务包。产品从单子里长出来，不预先造。</span></div></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- FAQ -->
-<section class="sec" id="faq" style="padding-top:8px">
-<div class="wrap">
-<div class="sec-head" data-reveal>
-<span class="label">常见问题</span>
-<h2>老板们最先问的几件事</h2>
-</div>
-<div class="faq" data-reveal>
-<details><summary>我们公司没有技术人员，能用吗？</summary><p>能，这正是 FDE 模式要解决的问题。系统由我们搭好、维护好，你的员工只需要会提问、会看结果。交付时配操作手册，维护期内工作日响应，系统异常我们处理。</p></details>
-<details><summary>我们的数据会不会被拿去训练模型，或者泄露给别家？</summary><p>不会。你的数据只用于你自己的业务，不拿去训练模型，也不和别家客户的数据混在一起；调用的都是国内已备案的大模型服务，数据经过哪些环节可以查清。如果要求，知识库和业务数据可以部署在你自己的设备上。合作结束，数据完整交还。</p></details>
-<details><summary>做完达不到效果怎么办？</summary><p>试点验收以双方事先确认的实测指标为准——比如询盘首次响应时长、每天节省的工时、问答抽测答对率。达不到约定效果，可以协商调整范围。另外我们有一条规矩：不适合用 AI 解的场景，我们不接。</p></details>
-<details><summary>为什么不直接买一套现成的软件？</summary><p>现成软件解决的是「一般企业的问题」，你的流程、产品资料、行话都是你自己的。多数企业卡住的地方不是没软件，是没人把软件接到自己的活儿上。我们的试点 2–4 周见效，就是让你先小步验证，再决定要不要往深里做。</p></details>
-<details><summary>不在徐州，能做吗？</summary><p>我们扎根徐州铜山，优先服务徐州及淮海经济区的企业，驻场诊断和交付能到现场。纯线上的场景（如情报雷达）可以远程交付，具体在诊断时一起商量。</p></details>
-<details><summary>后续不想继续了，会不会被数据绑住？</summary><p>不会。合作结束，知识库与业务数据完整交还，不设退出障碍。留客户靠的是效果，不是靠把数据扣在手里——知识库按你的资料一条条建起来、用得越久越准，继不继续由效果说话。</p></details>
-</div>
-</div>
-</section>
-
-<!-- CONTACT -->
-<section class="sec contact-sec" id="contact">
-<div class="wrap contact-grid">
-<div data-reveal>
-<span class="label">开始合作</span>
-<h2>把你最耗人的那个环节，<br />说给我们听</h2>
-<p class="lead">加个微信，或者把右边的表填了生成一段联系文案。我们先帮你把这个场景拆一遍——能不能用 AI 解、大概能省多少时间，拆完你再决定做不做。</p>
-<div class="contact-card">
-<div class="who">刘宇恩</div>
-<div class="role">创始人 · 全栈工程师（诊断、开发、交付全程负责）</div>
-<a class="phone-big" href="tel:18168783336">181 6878 3336</a>
-<p class="meta">微信同号 · 工作日响应<br />徐州 · 铜山区（智汇云谷 OPC 社区）</p>
-</div>
-</div>
-<form class="form" id="lead-form" data-reveal style="--d:.1s">
-<h3>留个线索，我们来拆场景</h3>
-<p class="sub">填完点「生成联系文案」，复制后粘贴到微信发给我们即可——本页不收集、不上传你的信息。</p>
-<label for="f-company">公司名称</label>
-<input id="f-company" type="text" placeholder="如：徐州××机械有限公司" autocomplete="organization" />
-<label for="f-name">你的称呼</label>
-<input id="f-name" type="text" placeholder="如：王总 / 李经理" autocomplete="name" />
-<label for="f-scene">最想先解决哪个场景</label>
-<select id="f-scene">
-<option>企业知识库与智能问答</option>
-<option>外贸询盘与单据处理</option>
-<option>行业情报雷达</option>
-<option>还不确定，想先聊聊我最耗人的环节</option>
-</select>
-<label for="f-pain">最耗人的环节是（选填）</label>
-<textarea id="f-pain" placeholder="如：业务员每天花两三个小时回询盘、整理单据……"></textarea>
-<button class="btn btn-gold" type="submit">生成联系文案</button>
-<div class="form-out" id="form-out">
-<pre id="form-text"></pre>
-<button class="btn btn-line" type="button" id="copy-btn" style="width:100%">复制文案，去微信发送</button>
-<p id="copy-tip" style="font-size:12.5px;color:var(--ink-2);margin-top:8px">微信号 / 电话：18168783336（刘宇恩）</p>
-</div>
-</form>
-</div>
-</section>
-
+  <section class="section contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-grid">
+    <div class="contact-copy"><p class="kicker">09 / 联系长庚智能</p><h2 id="contact-title">从一次业务沟通开始，找到适合中小企业的 AI 落地方案。</h2><p>说明你希望改善的业务环节，我们会先了解现状、资料与系统条件，再沟通是否适合做 AI 诊断或原型验证。</p><a class="phone-link" href="tel:18168783336">电话：181 6878 3336</a><ol class="contact-steps"><li>整理业务场景与当前问题</li><li>由你复制文案后自行选择电话或微信联系</li><li>沟通流程、数据条件与下一步诊断安排</li></ol></div>
+    <form class="contact-form" id="lead-form"><h3>整理一段业务需求</h3><p>填写姓名、公司、联系方式和希望解决的问题，页面只在本地整理联系文案。请不要填写敏感业务数据。</p>
+      <div class="field-grid"><div class="field"><label for="contact-name">姓名 / 称呼</label><input id="contact-name" name="contactName" autocomplete="name" placeholder="例如：王经理" /></div><div class="field"><label for="company">公司名称</label><input id="company" name="company" autocomplete="organization" placeholder="例如：某某制造企业" /></div><div class="field field-full"><label for="contact-way">你的联系方式（选填）</label><input id="contact-way" name="contactWay" autocomplete="off" maxlength="120" placeholder="电话、微信或邮箱，由你决定是否填写" /></div>
+        <div class="field field-full"><label for="scene">想先讨论的方向</label><select id="scene" name="scene"><option>企业知识库与智能问答</option><option>外贸询盘与客户管理自动化</option><option>行业情报与商业分析自动化</option><option>AI 流程自动化与智能 Agent</option><option>还不确定，先梳理一个业务问题</option></select></div>
+        <div class="field field-full"><label for="pain-point">目前最耗时或最容易出错的一步（选填）</label><textarea id="pain-point" name="pain" maxlength="500" placeholder="请勿填写客户个人信息、账号、密码或未脱敏业务数据。"></textarea></div></div>
+      <button class="button button-primary" type="submit">生成本地咨询文案</button><p class="form-error" id="form-error" role="alert"></p>
+      <div class="form-out" id="form-out"><label class="field" for="generated-message">生成的文案（可手动选中复制）</label><textarea class="generated-message" id="generated-message" readonly></textarea><button class="button button-secondary" type="button" id="copy-message">复制文案</button><p class="form-status" id="form-status" aria-live="polite"></p></div>
+      <p class="privacy-hint">本页没有服务端表单接口，不会假装已收到咨询。生成只在当前浏览器处理；是否发送由你决定。</p><noscript><p class="privacy-hint">启用 JavaScript 后可在本机生成联系文案；本页不会提交或上传表单内容。</p></noscript>
+    </form>
+  </div></section>
 </main>
-
-<footer>
-<div class="wrap">
-<div class="foot-grid">
-<div class="foot-brand">
-<a class="brand" href="#top" aria-label="长庚智能首页">
-<span class="brand-mark" aria-hidden="true">
-<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" fill="#d3ab55"/></svg>
-</span>
-<span>
-<span class="brand-name">长庚智能</span><br />
-<span class="brand-sub">CHANGGENG INTELLIGENCE</span>
-</span>
-</a>
-<p>徐州长庚智能科技有限公司。企业 AI 落地服务（FDE 模式）——工程师驻场，先从一个场景做起。</p>
-<h4 style="margin-top:22px">关注与订阅</h4>
-<p style="margin-top:0">社交：微信 18168783336（同手机号）<br />订阅：想先看情报简报长什么样，在<a href="#contact" style="color:var(--gold-2)">咨询表单</a>里选「行业情报雷达」，我们发你一份样例。</p>
-</div>
-<div>
-<h4>服务场景</h4>
-<ul class="foot-links">
-<li><a href="#scenes">企业知识库与智能问答</a></li>
-<li><a href="#scenes">外贸询盘与单据处理</a></li>
-<li><a href="#scenes">行业情报雷达</a></li>
-<li><a href="#caps">能力清单</a></li>
-</ul>
-</div>
-<div>
-<h4>快速导航</h4>
-<ul class="foot-links">
-<li><a href="#fde">什么是 FDE</a></li>
-<li><a href="#about">关于长庚</a></li>
-<li><a href="#steps">合作方式</a></li>
-<li><a href="#demo">在线体验</a></li>
-<li><a href="#faq">常见问题</a></li>
-</ul>
-</div>
-<div>
-<h4>联系我们</h4>
-<p class="foot-contact">
-电话 / 微信：<a href="tel:18168783336">181 6878 3336</a><br />
-联系人：刘宇恩（创始人）<br />
-地址：徐州 · 铜山区<br />智汇云谷 OPC 社区
-</p>
-</div>
-</div>
-<div class="foot-bar">
-<span>© 2026 徐州长庚智能科技有限公司 · 官网预览版，公司注册办理中，正式上线以营业执照与备案为准</span>
-<span class="foot-legal-wrap"><button class="foot-legal" type="button" data-legal="privacy">隐私政策</button><span aria-hidden="true">·</span><button class="foot-legal" type="button" data-legal="terms">服务条款</button><span aria-hidden="true">·</span><span>长庚为信，先亮为敬。</span></span>
-</div>
-</div>
-</footer>
-
-<!-- SCENE DETAIL MODAL -->
-<div class="modal-overlay" id="scene-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-<div class="modal">
-<div class="modal-media">
-<img id="modal-img" src="images/scene-kb.webp" alt="场景详情视觉图" />
-<button class="modal-close" id="modal-close" type="button" aria-label="关闭详情">✕</button>
-<div class="modal-thumbs" id="modal-thumbs" role="group" aria-label="切换场景"></div>
-</div>
-<div class="modal-body">
-<span class="cat" id="modal-cat"></span>
-<h3 id="modal-title"></h3>
-<p class="pain" id="modal-pain"></p>
-<p class="desc" id="modal-desc"></p>
-<div class="modal-cols">
-<div>
-<h4>交付内容</h4>
-<ul class="modal-feats" id="modal-feats"></ul>
-</div>
-<div>
-<h4>规格</h4>
-<dl class="spec-dl" id="modal-specs"></dl>
-</div>
-</div>
-<div class="modal-cta">
-<button class="btn btn-gold" type="button" id="modal-contact">就这个场景聊聊 <span class="arr">→</span></button>
-<button class="btn btn-line" type="button" id="modal-demo">先看在线演示</button>
-</div>
-</div>
-</div>
-</div>
-
-<!-- LEGAL MODAL -->
-<div class="modal-overlay" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title" hidden>
-<div class="modal legal-box">
-<button class="modal-close" id="legal-close" type="button" aria-label="关闭">✕</button>
-<h3 id="legal-title"></h3>
-<div id="legal-body"></div>
-</div>
-</div>
+<footer class="site-footer"><div class="wrap footer-inner"><div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span><span class="brand-name">长庚智能</span><span class="brand-en">CHANGGENG INTELLIGENCE</span></span></a><p class="footer-copy">中小企业 AI 工程交付 · 主体与签约信息以正式登记及合同文件为准</p></div><nav class="footer-links" aria-label="页脚链接"><a href="#solutions">解决场景</a><a href="#process">合作流程</a><a href="#contact">联系咨询</a><button type="button" data-legal="privacy">隐私说明</button><button type="button" data-legal="terms">服务说明</button></nav></div></footer>
+<dialog class="legal-dialog" id="legal-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="dialog-close" type="button" id="dialog-close" aria-label="关闭">×</button></div><div class="dialog-content" id="dialog-content"></div></dialog>
 
 <script>
 (function(){
 "use strict";
-var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var doc=document,win=window,reduceQuery=win.matchMedia?win.matchMedia("(prefers-reduced-motion: reduce)"):null;
+var intro=doc.querySelector(".intro-track"),stage=doc.querySelector(".intro-stage"),canvas=doc.getElementById("starfield"),navBar=doc.querySelector(".site-nav"),ctx=null,stars=[],surfaceMarks=[],surfacePatches=[],surfacePattern=null,frame=0,dpr=1,width=0,height=0;
+var reduced=!!(reduceQuery&&reduceQuery.matches),mobile=win.innerWidth<760;
+try{ctx=canvas&&canvas.getContext("2d");}catch(e){ctx=null;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}function ease(v){v=clamp(v,0,1);return v*v*(3-2*v);}
+function makeSurface(rnd){var c=doc.createElement("canvas");c.width=96;c.height=96;var n=c.getContext("2d");if(!n)return null;var img=n.createImageData(c.width,c.height);for(var i=0;i<img.data.length;i+=4){var v=145+Math.floor(rnd()*100);img.data[i]=v;img.data[i+1]=v;img.data[i+2]=v;img.data[i+3]=18+Math.floor(rnd()*30);}n.putImageData(img,0,0);return ctx.createPattern(c,"repeat");}
+function makeStars(){if(!ctx||!stage)return;var r=stage.getBoundingClientRect();width=Math.max(1,r.width);height=Math.max(1,r.height);dpr=Math.min(win.devicePixelRatio||1,mobile?1.35:1.6);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);var seed=7321;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}surfacePattern=makeSurface(rnd);var count=mobile?105:235;stars=[];surfaceMarks=[];surfacePatches=[];for(var i=0;i<count;i++)stars.push({x:rnd()*width,y:rnd()*height,r:.28+rnd()*1.08,a:.08+rnd()*.34,d:.12+rnd()*.88,w:rnd()>.9});for(var j=0;j<12;j++)surfaceMarks.push({angle:(j/12)*Math.PI*2+(rnd()-.5)*.24,length:.08+rnd()*.34,bend:(rnd()-.5)*.34,alpha:.065+rnd()*.045});for(var k=0;k<32;k++){var x=(rnd()*1.52-.76),y=(rnd()*1.52-.76);if(x*x+y*y<.76)surfacePatches.push({x:x,y:y,r:.07+rnd()*.18,alpha:.24+rnd()*.16,warm:rnd()>.38});}draw(0);}
+function drawStar(cx,cy,r,p){var glow=ctx.createRadialGradient(cx,cy,r*.24,cx,cy,r*2.85);glow.addColorStop(0,"rgba(232,216,183,"+(.105+.015*p)+")");glow.addColorStop(.28,"rgba(196,177,139,.075)");glow.addColorStop(.58,"rgba(145,134,111,.035)");glow.addColorStop(1,"rgba(7,17,31,0)");ctx.fillStyle=glow;ctx.fillRect(cx-r*3,cy-r*3,r*6,r*6);
+for(var i=0;i<surfaceMarks.length;i++){var m=surfaceMarks[i],a=m.angle,ux=Math.cos(a),uy=Math.sin(a),vx=-uy,vy=ux,start=r*.9,end=r*(1.13+m.length);ctx.beginPath();ctx.moveTo(cx+ux*start,cy+uy*start);ctx.quadraticCurveTo(cx+ux*r*1.16+vx*r*m.bend,cy+uy*r*1.16+vy*r*m.bend,cx+ux*end+vx*r*m.bend*.42,cy+uy*end+vy*r*m.bend*.42);ctx.strokeStyle="rgba(229,211,176,.5)";ctx.globalAlpha=m.alpha*(.85+.15*p);ctx.lineWidth=Math.max(.6,r*.012);ctx.stroke();}ctx.globalAlpha=1;
+ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();var body=ctx.createRadialGradient(cx-r*.28,cy-r*.3,r*.015,cx+r*.03,cy+r*.02,r*1.04);body.addColorStop(0,"#f0e0b7");body.addColorStop(.12,"#e3d09e");body.addColorStop(.34,"#c8ae76");body.addColorStop(.62,"#9b8a5e");body.addColorStop(.84,"#6f6d61");body.addColorStop(.94,"rgba(56,67,76,.76)");body.addColorStop(.985,"rgba(30,43,56,.42)");body.addColorStop(1,"rgba(22,37,52,0)");ctx.fillStyle=body;ctx.fillRect(cx-r,cy-r,r*2,r*2);
+for(var j=0;j<surfacePatches.length;j++){var q=surfacePatches[j],px=cx+q.x*r,py=cy+q.y*r,pr=q.r*r,g=ctx.createRadialGradient(px-pr*.2,py-pr*.2,0,px,py,pr);g.addColorStop(0,q.warm?"rgba(250,220,161,.62)":"rgba(75,76,70,.68)");g.addColorStop(1,q.warm?"rgba(255,239,204,0)":"rgba(55,66,75,0)");ctx.globalAlpha=q.alpha*(.9+.1*p);ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,pr,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
+var limb=ctx.createRadialGradient(cx+r*.4,cy+r*.38,r*.12,cx+r*.1,cy+r*.12,r*1.02);limb.addColorStop(0,"rgba(12,27,43,0)");limb.addColorStop(.58,"rgba(12,27,43,.08)");limb.addColorStop(1,"rgba(12,27,43,.42)");ctx.fillStyle=limb;ctx.fillRect(cx-r,cy-r,r*2,r*2);if(surfacePattern){ctx.globalAlpha=.9;ctx.fillStyle=surfacePattern;ctx.fillRect(cx-r,cy-r,r*2,r*2);ctx.globalAlpha=1;}ctx.restore();}
+function draw(progress){if(!ctx||!width||!height)return;var p=ease(progress),zoom=1+.38*p,ax=mobile?width*.5:width*.72,ay=mobile?height*.31:height*.36;ctx.clearRect(0,0,width,height);var coreScale=1+.42*p,diameter=mobile?clamp(width*.25,86,112):clamp(width*.11,92,148),radius=diameter*coreScale*.5;stars.forEach(function(s){var f=1+(zoom-1)*s.d,x=ax+(s.x-ax)*f,y=ay+(s.y-ay)*f;if(x< -4||x>width+4||y< -4||y>height+4)return;var r=s.r*(.8+.45*s.d)*(1+.2*p*s.d),dist=Math.hypot(x-ax,y-ay),clear=clamp((dist-radius*.95)/(radius*1.4),0,1),alpha=s.a*(1-.2*p)*(.28+.72*clear);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle="rgba(216,225,235,"+alpha.toFixed(3)+")";ctx.fill();if(s.w&&r>1){ctx.strokeStyle="rgba(223,207,174,"+(alpha*.15).toFixed(3)+")";ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(x-r*2.5,y);ctx.lineTo(x+r*2.5,y);ctx.stroke();}});drawStar(ax,ay,radius,p);var core=stage.querySelector(".star-core");if(core)core.style.setProperty("--star-scale",coreScale.toFixed(3));}
+function progress(){if(!intro)return 0;var r=intro.getBoundingClientRect(),range=Math.max(1,intro.offsetHeight-win.innerHeight);return clamp(-r.top/range,0,1);}
+function paint(){frame=0;if(doc.hidden)return;if(navBar)navBar.classList.toggle("is-scrolled",win.scrollY>12);if(!intro)return;var r=intro.getBoundingClientRect();if(r.bottom<0||r.top>win.innerHeight)return;draw(reduced?0:progress());}
+function schedule(){if(!frame&&!doc.hidden)frame=win.requestAnimationFrame(paint);}
+function setMotion(){reduced=!!(reduceQuery&&reduceQuery.matches);mobile=win.innerWidth<760;intro.classList.toggle("is-scroll",!reduced&&!!ctx);intro.classList.toggle("has-canvas",!!ctx);makeStars();schedule();}
+if(navBar)navBar.classList.toggle("is-scrolled",win.scrollY>12);if(intro&&ctx){intro.classList.toggle("is-scroll",!reduced);intro.classList.add("has-canvas");makeStars();}else if(canvas)canvas.hidden=true;
+win.addEventListener("scroll",schedule,{passive:true});win.addEventListener("resize",setMotion,{passive:true});doc.addEventListener("visibilitychange",function(){if(doc.hidden&&frame){win.cancelAnimationFrame(frame);frame=0;}else if(!doc.hidden)schedule();});win.addEventListener("pagehide",function(){if(frame){win.cancelAnimationFrame(frame);frame=0;}});win.addEventListener("pageshow",schedule);
+if(reduceQuery){if(reduceQuery.addEventListener)reduceQuery.addEventListener("change",setMotion);else if(reduceQuery.addListener)reduceQuery.addListener(setMotion);}
 
-/* ---------- reveal on scroll ---------- */
-var revealEls=document.querySelectorAll("[data-reveal]");
-if("IntersectionObserver" in window&&!reduceMotion){
-var io=new IntersectionObserver(function(entries){
-entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("vis");io.unobserve(en.target);}});
-},{threshold:.01,rootMargin:"0px 0px 4% 0px"});
-revealEls.forEach(function(el){io.observe(el);});
-setTimeout(function(){revealEls.forEach(function(el){el.classList.add("vis");});},3500);
-}else{
-revealEls.forEach(function(el){el.classList.add("vis");});
-}
-
-/* ---------- nav state, mobile menu, visual parallax ---------- */
-var nav=document.getElementById("site-nav");
-var burger=document.getElementById("burger");
-if(burger){
-burger.addEventListener("click",function(){
-var open=nav.classList.toggle("open");
-burger.setAttribute("aria-expanded",open?"true":"false");
-});
-nav.querySelectorAll(".mnav a").forEach(function(a){
-a.addEventListener("click",function(){nav.classList.remove("open");burger.setAttribute("aria-expanded","false");});
-});
-}
-var visualImg=document.getElementById("visual-img");
-var ticking=false;
-function onScroll(){
-if(nav)nav.classList.toggle("scrolled",window.scrollY>10);
-if(visualImg&&!reduceMotion){
-var fig=visualImg.parentElement.getBoundingClientRect();
-if(fig.bottom>0&&fig.top<window.innerHeight){
-var prog=(fig.top+fig.height/2-window.innerHeight/2)/window.innerHeight;
-var y=Math.max(-26,Math.min(26,prog*-44));
-visualImg.style.transform="scale(1.14) translateY("+y.toFixed(1)+"px)";
-}
-}
-ticking=false;
-}
-window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
-onScroll();
-
-/* ---------- scene detail modal ---------- */
-var SCENES={
-kb:{cat:"SCENE 01 · 知识管理",title:"企业知识库与智能问答",pain:"内部的知识，找不到",
-img:"images/scene-kb.webp",alt:"散落的文档被金色丝线连接成有序网络的抽象视觉",
-desc:"产品手册、制度文件、老师傅的经验散落各处，新员工上手慢，同样的老问题反复有人问，经验留不住。我们把资料系统梳理一遍，建成一个能直接问的问答系统：员工用大白话提问，系统先查你自己的资料再回答，每个答案都附原文出处，点开就能核对；资料里没有的，明确说没有，不编。",
-feats:["员工、客服有问题直接问，秒出答案，不用翻文档找人","每个回答必须附出处、能点开看原文","资料里没有的内容，明确说没有——不编","上线前拿企业真实问题抽测，答对、出处全，才算交付"],
-specs:[["交付周期","约 2–3 周"],["适合企业","产品线多 · 新人培训频繁"],["交付物","可用的问答系统 + 操作手册"],["验收方式","真实问题抽测，答对且出处全"]],
-form:"企业知识库与智能问答"},
-trade:{cat:"SCENE 02 · 外贸业务",title:"外贸询盘与单据处理",pain:"对外沟通，耗人力",
-img:"images/scene-trade.webp",alt:"金色光点组成的世界地图与跨洲航线抽象视觉",
-desc:"询盘回复慢、英文单据一份份人工整理，旺季积压、拖久了就丢单。这个场景专治业务员的重复劳动：询盘进来自动翻译、分类，系统按你家的产品资料生成报价草稿，业务员看一眼、改两句就能发；报价单、合同、单据的关键信息自动提取成台账。人去做只有人能做的事——谈判和关系。",
-feats:["询盘进来自动翻译、分类，按你家产品资料生成报价草稿","业务员看一眼、改两句就能发，不再从零写英文邮件","报价单、合同、单据关键信息自动提取成台账，不用逐份敲","试点前后各测一周：首次响应时长、每天省出的时间"],
-specs:[["交付周期","约 3 周"],["适合企业","外贸企业 · 工贸一体"],["交付物","询盘处理流水线 + 单据台账"],["验收方式","试点前后对照测响应时长与工时"]],
-form:"外贸询盘与单据处理"},
-radar:{cat:"SCENE 03 · 情报监测",title:"行业情报雷达",pain:"外部的信息，盯不住",
-img:"images/radar.webp",alt:"深夜星空下，一颗金色的长庚星在远山之上亮起",
-desc:"招投标信息、竞品动态、能申的补贴政策，靠专人天天刷网页，漏一条就可能错过机会。雷达对约定的信息源全自动采集、去重，AI 筛选提炼，只推和你有关的，每天早上把简报送到负责人手机上。交付时先定信息源清单和关注范围，验收逐条可查。",
-feats:["多个信息源自动采集，AI 筛选提炼，只推和你有关的","每天早上把简报推到负责人手机上","交付时先定信息源清单和关注范围，验收逐条可查","目标：关键的政策和招投标信息不漏、不过夜"],
-specs:[["交付周期","约 1–2 周"],["适合企业","政策 · 招投标 · 行业动态敏感型"],["交付物","每日简报推送 + 信息源清单"],["验收方式","逐条可查，关键信息不漏、不过夜"]],
-form:"行业情报雷达"}
-};
-var modal=document.getElementById("scene-modal");
-var modalImg=document.getElementById("modal-img");
-var modalCat=document.getElementById("modal-cat");
-var modalTitle=document.getElementById("modal-title");
-var modalPain=document.getElementById("modal-pain");
-var modalDesc=document.getElementById("modal-desc");
-var modalFeats=document.getElementById("modal-feats");
-var modalSpecs=document.getElementById("modal-specs");
-var modalThumbs=document.getElementById("modal-thumbs");
-var currentScene="kb",lastFocus=null;
-Object.keys(SCENES).forEach(function(key){
-var b=document.createElement("button");
-b.type="button";b.setAttribute("data-thumb",key);b.setAttribute("aria-label","查看场景："+SCENES[key].title);
-var im=document.createElement("img");im.src=SCENES[key].img;im.alt="";im.loading="lazy";
-b.appendChild(im);
-b.addEventListener("click",function(){fillScene(key);});
-modalThumbs.appendChild(b);
-});
-function fillScene(key){
-currentScene=key;
-var s=SCENES[key];
-modalImg.src=s.img;modalImg.alt=s.alt;
-modalCat.textContent=s.cat;modalTitle.textContent=s.title;
-modalPain.textContent=s.pain;modalDesc.textContent=s.desc;
-modalFeats.innerHTML="";
-s.feats.forEach(function(f){var li=document.createElement("li");li.textContent=f;modalFeats.appendChild(li);});
-modalSpecs.innerHTML="";
-s.specs.forEach(function(pair){
-var div=document.createElement("div");
-var dt=document.createElement("dt");dt.textContent=pair[0];
-var dd=document.createElement("dd");dd.textContent=pair[1];
-div.appendChild(dt);div.appendChild(dd);modalSpecs.appendChild(div);
-});
-modalThumbs.querySelectorAll("button").forEach(function(b){
-b.setAttribute("aria-pressed",b.getAttribute("data-thumb")===key?"true":"false");
-});
-}
-function openScene(key,trigger){
-fillScene(key);
-lastFocus=trigger||null;
-modal.hidden=false;
-requestAnimationFrame(function(){modal.classList.add("open");});
-document.body.style.overflow="hidden";
-document.getElementById("modal-close").focus();
-}
-function closeScene(){
-modal.classList.remove("open");
-modal.hidden=true;
-document.body.style.overflow="";
-if(lastFocus)lastFocus.focus();
-}
-document.querySelectorAll("[data-open-scene]").forEach(function(btn){
-btn.addEventListener("click",function(){openScene(btn.getAttribute("data-open-scene"),btn);});
-});
-document.getElementById("modal-close").addEventListener("click",closeScene);
-modal.addEventListener("click",function(e){if(e.target===modal)closeScene();});
-document.addEventListener("keydown",function(e){
-if(e.key!=="Escape")return;
-if(modal.classList.contains("open"))closeScene();
-if(legalModal.classList.contains("open"))closeLegal();
-});
-document.getElementById("modal-contact").addEventListener("click",function(){
-var val=SCENES[currentScene].form;
-closeScene();
-var sel=document.getElementById("f-scene");
-for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===val){sel.selectedIndex=i;break;}}
-document.getElementById("contact").scrollIntoView({behavior:reduceMotion?"auto":"smooth"});
-});
-document.getElementById("modal-demo").addEventListener("click",function(){
-closeScene();
-document.getElementById("demo").scrollIntoView({behavior:reduceMotion?"auto":"smooth"});
-});
-
-/* ---------- demo chat ---------- */
-var body=document.getElementById("chat-body");
-var chips=document.getElementById("chat-chips");
-var title=document.getElementById("chat-title");
-var KB={
-"产品保修期是多久？":{a:"整机保修 1 年，核心部件（电机、控制板）保修 3 年。保修期从签收之日起算，人为损坏不在保修范围内。",s:"出处：《产品售后手册》第 2 章 · 保修政策"},
-"新员工怎么查操作规范？":{a:"直接在这里问我就行。比如问「冲压工序的安全操作步骤」，我会给出规范原文并标明出处；查不到的，我会明确告诉你没有收录，并提示你找哪个部门确认。",s:"出处：演示说明 · 知识库使用方式"},
-"报价单需要谁审批？":{a:"按金额分级审批：小额由销售主管审批，中额由销售总监审批，大额需总经理审批。特殊折扣无论金额，一律上总经理审批。",s:"出处：《销售管理制度》第 4.2 条 · 报价审批"},
-"这个问题你能编一个吗？":{a:"不能。我的回答只来自公司已收录的资料；资料里没有的内容，我会明确说「未收录」，不会编造。你可以把这个问题提交给管理员，补充资料后我就能回答了。",s:"演示说明 · 不编答案原则"}
-};
-var RADAR=[
-{q:"情报雷达 · 今日简报样例",a:"徐州市「人工智能+」应用场景补贴申报窗口已开启，制造业智能化改造项目可申报，截止本月底。徐州经济技术开发区发布智能仓储设备采购公告，与贵司产品线相关，投标截止下周三。同行 A 公司发布新一代产品线，参数已整理成对照表。",s:"样例简报 · 正式版按企业关注清单每日推送"}
-];
-var TRIP=[
-{q:"旅游攻略样板在做什么？",a:"输入天数、人群（带娃 / 带老人 / 情侣）、节奏（紧凑 / 悠闲）和想去的标签，系统从景点池里现场拼出一条可走的行程，每个点位都能替换，还会按热度错峰排时间——热门点排首场或尾场，高峰时段填清净点。正在打磨中，上线后从本页体验入口直达。",s:"在研样板 · 进度随官网上线同步更新"}
-];
-function addMsg(cls,html){var d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;body.appendChild(d);}
-function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
-function showKB(){
-title.textContent="长庚知识库助手 · 演示样板";
-body.innerHTML="";chips.innerHTML="";
-addMsg("a","你好，我是基于公司资料的问答助手。点下面任意一个问题试试——注意看每个回答下面的<b>出处</b>。");
-Object.keys(KB).forEach(function(q){
-var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=q;
-b.addEventListener("click",function(){
-addMsg("q",esc(q));
-var item=KB[q];
-setTimeout(function(){addMsg("a",esc(item.a)+'<span class="src">'+esc(item.s)+"</span>");body.lastChild.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"nearest"});},260);
-});
-chips.appendChild(b);
-});
-}
-function showList(list,ttl){
-title.textContent=ttl;body.innerHTML="";chips.innerHTML="";
-list.forEach(function(it){addMsg("q",esc(it.q));addMsg("a",esc(it.a)+'<span class="src">'+esc(it.s)+"</span>");});
-}
-var GO_DEFAULT={kb:"查看",radar:"查看",trip:"了解"};
-var items=document.querySelectorAll(".demo-item");
-items.forEach(function(btn){
-btn.addEventListener("click",function(){
-items.forEach(function(x){
-x.setAttribute("aria-pressed","false");
-var g=x.querySelector(".go");if(g)g.textContent=GO_DEFAULT[x.getAttribute("data-demo")]||"查看";
-});
-btn.setAttribute("aria-pressed","true");
-var g2=btn.querySelector(".go");if(g2)g2.textContent="正在展示";
-var kind=btn.getAttribute("data-demo");
-if(kind==="kb")showKB();
-else if(kind==="radar")showList(RADAR,"行业情报雷达 · 样例简报");
-else showList(TRIP,"旅游攻略样板 · 在研");
-});
-});
-showKB();
-
-/* ---------- legal modal (privacy / terms) ---------- */
-var LEGAL={
-privacy:{t:"隐私政策",paras:[
-"本页面为长庚智能官网预览版，不设账号系统，不使用 Cookie 或其他技术追踪你的浏览行为。",
-"页面上的咨询表单只在你自己的浏览器里把内容拼成一段联系文案，不会上传、不会保存到任何服务器；是否发送、发给谁，由你决定。",
-"你通过电话或微信联系我们时，我们只把你提供的信息用于回复咨询与后续服务沟通，不出售、不向任何第三方提供。",
-"正式版官网上线后，如信息处理方式有变化，将在本页同步更新说明。"]},
-terms:{t:"服务条款",paras:[
-"本网站为徐州长庚智能科技有限公司官网预览版，公司注册办理中；页面内容用于介绍服务，不构成合同要约。",
-"具体服务的范围、周期、交付物与验收标准，以双方正式签署的服务合同为准。",
-"页面中标注的周期（如 2–4 周）为典型场景的参考时长，实际周期以场景诊断结论为准。",
-"本站文字与视觉素材版权归长庚智能所有，未经许可不得用于商业用途。"]}
-};
-var legalModal=document.getElementById("legal-modal");
-var legalTitle=document.getElementById("legal-title");
-var legalBody=document.getElementById("legal-body");
-var legalLastFocus=null;
-function openLegal(key,trigger){
-var d=LEGAL[key];if(!d)return;
-legalTitle.textContent=d.t;
-legalBody.innerHTML="";
-d.paras.forEach(function(t){var p=document.createElement("p");p.textContent=t;legalBody.appendChild(p);});
-legalLastFocus=trigger||null;
-legalModal.hidden=false;
-requestAnimationFrame(function(){legalModal.classList.add("open");});
-document.body.style.overflow="hidden";
-document.getElementById("legal-close").focus();
-}
-function closeLegal(){
-legalModal.classList.remove("open");
-legalModal.hidden=true;
-document.body.style.overflow="";
-if(legalLastFocus)legalLastFocus.focus();
-}
-document.querySelectorAll("[data-legal]").forEach(function(btn){
-btn.addEventListener("click",function(){openLegal(btn.getAttribute("data-legal"),btn);});
-});
-document.getElementById("legal-close").addEventListener("click",closeLegal);
-legalModal.addEventListener("click",function(e){if(e.target===legalModal)closeLegal();});
-
-/* ---------- lead form ---------- */
-var form=document.getElementById("lead-form");
-var fout=document.getElementById("form-out");
-var ftext=document.getElementById("form-text");
-var copyBtn=document.getElementById("copy-btn");
-var copyTip=document.getElementById("copy-tip");
-form.addEventListener("submit",function(e){
-e.preventDefault();
-var company=document.getElementById("f-company").value.trim();
-var name=document.getElementById("f-name").value.trim();
-var scene=document.getElementById("f-scene").value;
-var pain=document.getElementById("f-pain").value.trim();
-var lines=["你好，我是"+(company||"（公司名待补充）")+"的"+(name||"负责人")+"，从长庚智能官网看到你们的服务。","我想先了解一下场景："+scene+"。"];
-if(pain)lines.push("我们现在最耗人的环节是："+pain);
-lines.push("想约一次场景诊断，看看能不能用 AI 解。");
-ftext.textContent=lines.join("\n");
-fout.classList.add("show");
-fout.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"nearest"});
-});
-copyBtn.addEventListener("click",function(){
-var t=ftext.textContent;
-function done(){copyTip.textContent="已复制。打开微信，添加 18168783336（刘宇恩），粘贴发送即可。";}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){copyTip.textContent="复制失败，请长按上方文案手动复制。";});}
-else{copyTip.textContent="请长按上方文案手动复制。";}
-});
-
+var menu=doc.querySelector(".menu-toggle"),nav=doc.getElementById("primary-nav");function closeMenu(){if(!menu||!nav)return;menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","打开导航菜单");nav.classList.remove("is-open");}
+if(menu&&nav){menu.addEventListener("click",function(){var open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"关闭导航菜单":"打开导航菜单");nav.classList.toggle("is-open",open);});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMenu);});doc.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});win.addEventListener("resize",function(){if(win.innerWidth>760)closeMenu();},{passive:true});}
+var tabs=Array.prototype.slice.call(doc.querySelectorAll(".demo-tab"));tabs.forEach(function(tab){tab.addEventListener("click",function(){var id=tab.getAttribute("data-panel");tabs.forEach(function(t){t.setAttribute("aria-pressed",String(t===tab));});doc.querySelectorAll(".demo-panel").forEach(function(p){p.hidden=p.id!==id;});});});
+var kbRun=doc.getElementById("kb-run");if(kbRun)kbRun.addEventListener("click",function(){var question=doc.getElementById("kb-input").value.trim(),result=doc.getElementById("kb-result");if(!question){result.textContent="请先输入一个问题。";return;}var answer=/保养|维护|滤网/.test(question)?"示例回答：保养前请先断开设备电源，并检查滤网是否需要清理。具体周期需以对应型号的正式手册为准。\n模拟出处：示例产品手册 · 安全与维护。":/保修|质保/.test(question)?"示例回答：预置资料未提供该型号的保修期限，不能据此推断。请核对正式合同或产品手册。\n模拟出处：未找到保修条款。":"示例回答：预置资料没有足够信息回答这个问题。请补充资料或咨询业务负责人。\n模拟出处：未检索到相关内容。";result.textContent="输入问题："+question+"\n"+answer+"\n\n处理过程：本地匹配预置示例，不调用模型或外部知识库。";});
+var tr=doc.getElementById("trade-run");if(tr)tr.addEventListener("click",function(){var input=doc.getElementById("trade-input").value.trim(),result=doc.getElementById("trade-result");if(!input){result.textContent="请先粘贴一段询盘文本。";return;}var qty=(input.match(/\b\d+\s*(?:units?|pcs?|pieces?|件|台)\b/i)||[])[0]||"未识别",destination=extractInquiryDestination(input),product=(input.match(/\bModel\s+[A-Za-z0-9-]+/i)||[])[0]||"未识别";result.textContent="模拟处理过程：读取文本 → 匹配产品、数量和目的地字段。\n提取结果：\n产品："+product+"\n数量："+qty+"\n目的地："+destination.trim()+"\n交期：需人工核实\n客户意向：报价与交期询问\n下一步：人工核对库存、价格与交付能力后再回复。\n说明：本地规则示例，未连接邮箱或客户系统。";});
+var rr=doc.getElementById("radar-run");if(rr)rr.addEventListener("click",function(){var input=doc.getElementById("radar-input").value.trim(),result=doc.getElementById("radar-result");if(!input){result.textContent="请先粘贴一段待整理的信息。";return;}var tags=[];[[/政策|法规|申报/,"政策与法规"],[/价格|竞品|市场/,"市场与竞品"],[/供应链|采购|招标/,"供应链与采购"],[/风险|预警|安全/,"风险线索"]].forEach(function(pair){if(pair[0].test(input))tags.push(pair[1]);});var summary=input.length>120?input.slice(0,120)+"…":input;result.textContent="模拟处理过程：整理输入文本 → 按关键词归类 → 生成摘要。\n摘要："+summary+"\n主题标签："+(tags.join("、")||"待人工分类")+"\n来源：用户粘贴内容（未验证）\n采集时间：本演示没有采集时间\n判断依据：标签由文本关键词匹配产生，需回到原始来源核验，不代表已验证事实。";});
+// Solution links open the matching interactive local demo.
+doc.querySelectorAll("[data-demo-target]").forEach(function(link){link.addEventListener("click",function(){var target=link.getAttribute("data-demo-target"),tab=doc.querySelector('.demo-tab[data-panel="demo-'+target+'"]');if(tab)tab.click();});});
+var form=doc.getElementById("lead-form"),out=doc.getElementById("form-out"),generated=doc.getElementById("generated-message"),status=doc.getElementById("form-status");
+if(form)form.addEventListener("submit",function(e){e.preventDefault();var company=doc.getElementById("company").value.trim(),name=doc.getElementById("contact-name").value.trim(),contactWay=doc.getElementById("contact-way").value.trim(),scene=doc.getElementById("scene").value,pain=doc.getElementById("pain-point").value.trim(),lines=["你好，我想咨询长庚智能的 AI 工程交付。"];
+if(company)lines.push("公司："+company);if(name)lines.push("称呼："+name);if(contactWay)lines.push("我的联系方式："+contactWay);lines.push("想讨论的方向："+scene);if(pain)lines.push("目前遇到的问题："+pain);lines.push("希望先了解业务诊断和试点可行性。请通过我主动选择的联系方式回复。");generated.value=lines.join("\n");out.classList.add("is-visible");status.textContent="文案已在当前页面生成；尚未发送。";out.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});});
+var copy=doc.getElementById("copy-message");if(copy)copy.addEventListener("click",function(){generated.focus();generated.select();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(generated.value).then(function(){status.textContent="已复制到剪贴板；请自行粘贴并发送。";}).catch(function(){status.textContent="浏览器未允许自动复制。文案已选中，请使用系统复制操作。";});else status.textContent="文案已选中，请使用系统复制操作。";});
+var dialog=doc.getElementById("legal-dialog"),title=doc.getElementById("dialog-title"),content=doc.getElementById("dialog-content"),last=null;
+var legal={privacy:{title:"隐私说明",p:["本页没有账号、分析追踪、Cookie 或服务端咨询表单。页面不请求 Google Fonts、第三方脚本或模型服务；图片由本仓库加载。静态网站托管平台可能按其规则记录请求日志，具体以部署平台政策为准。","咨询文案只在当前浏览器生成。只有你主动点击复制，页面才请求浏览器剪贴板；本页不会上传或替你发送。拨打电话会离开本页，由你的设备与通信服务处理。","演示输入只在当前浏览器内经简单本地规则处理，不上传企业资料、不访问外部数据，也不调用模型。未来若接入第三方模型、分析或真实提交接口，应先更新实现和本说明。"]},terms:{title:"服务说明",p:["本页用于介绍服务方向与本地模拟交互，不构成报价、效果保证或服务合同。","项目范围、时间、费用、模型服务、数据处理、验收、维护与终止交接，以双方确认的方案和正式合同为准。","企业主体、登记状态、资质与开票信息应在签约前依据正式文件核验。概念图片和模拟样例不代表客户案例、实时系统或项目成果。"]}};
+function closeDialog(){if(dialog&&dialog.open)dialog.close();if(last)last.focus();}
+doc.querySelectorAll("[data-legal]").forEach(function(b){b.addEventListener("click",function(){var item=legal[b.getAttribute("data-legal")];if(!dialog||typeof dialog.showModal!=="function"||!item)return;last=b;title.textContent=item.title;content.replaceChildren();item.p.forEach(function(text){var p=doc.createElement("p");p.textContent=text;content.appendChild(p);});dialog.showModal();});});
+var close=doc.getElementById("dialog-close");if(close)close.addEventListener("click",closeDialog);if(dialog)dialog.addEventListener("click",function(e){if(e.target===dialog)closeDialog();});
 })();
-</script>
-<script>
-(function(){
-"use strict";
-var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var section=document.getElementById("cosmos");
-if(!section)return;
-var stage=document.getElementById("cosmos-stage");
-var skyFixed=document.getElementById("sky-fixed");
-var journeySec=document.getElementById("journey");
-var glCanvas=document.getElementById("cosmos-gl");
-var fbCanvas=document.getElementById("cosmos-fb");
-var titleEl=document.getElementById("cosmos-title");
-var arrivalEl=document.getElementById("cosmos-arrival");
-var hintEl=document.getElementById("cosmos-hint");
-var fillEl=document.getElementById("cosmos-fill");
-var curEl=document.getElementById("cosmos-cur");
-var stageNameEl=document.getElementById("cosmos-stage-name");
-var caps=[];
-for(var ci=0;ci<5;ci++)caps.push(section.querySelector('[data-ccap="'+ci+'"]'));
-/* the JOURNEY pinned stage is switched on here, in the one script
-   that drives it, so its height is final before geometry is cached */
-if(!reduceMotion&&journeySec)journeySec.classList.add("live");
-function clamp01(x){return x<0?0:x>1?1:x;}
-function smooth(a,b,x){var t=clamp01((x-a)/(b-a));return t*t*(3-2*t);}
-/* ---------- V2.2 unified narrative timeline ----------
-   ONE master scroll range: from the top of the cosmos section to
-   the bottom of the JOURNEY section (minus one viewport, where the
-   pinned journey stage releases). Every moving part derives from
-   the single scroll position read once per frame:
-     c = cosmos local progress  (flight + five journey lines +
-         arrival + cosmos rail) — the camera distance is a strict
-         function of c and reaches its minimum (46) exactly at c=1,
-         the same moment the arrival overlay completes.
-     m = master narrative progress (sky fade + published state)
-     j = journey local progress (six acts, jrail, flow steps)
-   Geometry is cached and refreshed only on resize / load / font
-   load — never measured per frame. ---------- */
-var GEO={top:0,cosmosH:0,journeyTop:0,journeyH:0,vh:1};
-function refreshGeometry(){
-var sy=window.scrollY||window.pageYOffset||0;
-var r=section.getBoundingClientRect();
-GEO.top=r.top+sy;GEO.cosmosH=section.offsetHeight;GEO.vh=window.innerHeight||1;
-if(journeySec){var jr=journeySec.getBoundingClientRect();GEO.journeyTop=jr.top+sy;GEO.journeyH=journeySec.offsetHeight;}
-}
-function scrollNow(){return window.scrollY||window.pageYOffset||0;}
-function progress(){
-var total=GEO.cosmosH-GEO.vh;
-if(total<=0)return 0;
-return clamp01((scrollNow()-GEO.top)/total);
-}
-
-/* master range + journey range, both pure functions of the cached
-   geometry and the one scroll position — no layout reads per frame.
-   The narrative ends at the bottom of the JOURNEY section; the sky
-   then fades out across the outro into the solid chapters. */
-function narrativeState(){
-var sy=scrollNow();
-var end=GEO.journeyTop+GEO.journeyH-GEO.vh;
-var total=end-GEO.top;
-if(total<=0)total=1;
-return{p:clamp01((sy-GEO.top)/total),fade:1-smooth(end,end+GEO.vh*1.05,sy)};
-}
-function journeyProgress(){
-var total=GEO.journeyH-GEO.vh;
-if(total<=0)return 0;
-return clamp01((scrollNow()-GEO.journeyTop)/total);
-}
-var lastFade=-1;
-function applyFade(f){
-if(!skyFixed)return;
-if(Math.abs(f-lastFade)<0.003)return;
-lastFade=f;
-skyFixed.style.opacity=f<=0.003?"0":(f>=0.997?"1":f.toFixed(3));
-skyFixed.style.visibility=f<=0.003?"hidden":"visible";
-}
-
-/* ---------- static fallback: one deep-blue starfield, painted once.
-   Shown until WebGL is ready, and kept permanently if WebGL is
-   unavailable — the journey texts still track the scroll either way. */
-function paintFallback(){
-if(!fbCanvas||!fbCanvas.getContext)return;
-var dpr=Math.min(window.devicePixelRatio||1,1.5);
-var W=window.innerWidth,H=window.innerHeight,i;
-fbCanvas.width=Math.round(W*dpr);fbCanvas.height=Math.round(H*dpr);
-var g=fbCanvas.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
-var bg=g.createLinearGradient(0,0,0,H);
-bg.addColorStop(0,"#0a1334");bg.addColorStop(.5,"#050a20");bg.addColorStop(1,"#02040f");
-g.fillStyle=bg;g.fillRect(0,0,W,H);
-var spots=[[.16,.22,.6,"44,66,150"],[.85,.3,.5,"52,72,170"],[.7,.82,.62,"36,54,140"],[.2,.85,.45,"60,80,180"]];
-for(i=0;i<spots.length;i++){
-var s=spots[i],r=Math.max(W,H)*s[2];
-var ng=g.createRadialGradient(W*s[0],H*s[1],0,W*s[0],H*s[1],r);
-ng.addColorStop(0,"rgba("+s[3]+",.14)");ng.addColorStop(1,"rgba("+s[3]+",0)");
-g.fillStyle=ng;g.beginPath();g.arc(W*s[0],H*s[1],r,0,Math.PI*2);g.fill();
-}
-var cols=["232,238,250","172,202,255","214,226,248","240,214,150"];
-for(i=0;i<850;i++){
-var x=Math.random()*W,y=Math.random()*H;
-var a=.15+.75*Math.pow(Math.random(),1.6),r=.4+1.5*Math.pow(Math.random(),2);
-g.beginPath();g.arc(x,y,r,0,Math.PI*2);
-g.fillStyle="rgba("+cols[Math.floor(Math.random()*cols.length)]+","+a.toFixed(3)+")";g.fill();
-}
-/* Chang Geng, fixed in the fallback sky: a shaded disc with a
-   gold-white halo, upper centre, sized as a real visual subject */
-var cx=W*.5,cy=H*.36;
-var haloR=H*.20;
-var halo=g.createRadialGradient(cx,cy,0,cx,cy,haloR);
-halo.addColorStop(0,"rgba(255,240,200,.34)");halo.addColorStop(.45,"rgba(211,171,85,.12)");halo.addColorStop(1,"rgba(211,171,85,0)");
-g.fillStyle=halo;g.beginPath();g.arc(cx,cy,haloR,0,Math.PI*2);g.fill();
-g.strokeStyle="rgba(255,244,214,.4)";g.lineWidth=1;
-g.beginPath();g.moveTo(cx-haloR*.62,cy);g.lineTo(cx+haloR*.62,cy);g.stroke();
-g.beginPath();g.moveTo(cx,cy-haloR*.5);g.lineTo(cx,cy+haloR*.5);g.stroke();
-var coreR=H*.064;
-var core=g.createRadialGradient(cx-coreR*.3,cy-coreR*.3,0,cx,cy,coreR);
-core.addColorStop(0,"#fffdf2");core.addColorStop(.55,"#ffe9b0");core.addColorStop(.85,"#e9b45e");core.addColorStop(1,"rgba(233,180,94,0)");
-g.fillStyle=core;g.beginPath();g.arc(cx,cy,coreR,0,Math.PI*2);g.fill();
-g.strokeStyle="rgba(255,220,150,.35)";g.lineWidth=1.2;
-g.beginPath();g.arc(cx,cy,coreR*.99,0,Math.PI*2);g.stroke();
-}
-paintFallback();
-
-/* ---------- overlay choreography: pure function of progress ---------- */
-var CAP_C=[0.26,0.42,0.57,0.71,0.84];
-var STAGE_NAMES=["浩瀚星空","业务流程","数据连接","AI Agent","生产部署","业务价值","抵达长庚"];
-var lastStage=-1;
-function updateTexts(p){
-if(titleEl){
-var tOp=1-smooth(0.05,0.15,p);
-titleEl.style.opacity=tOp.toFixed(3);
-titleEl.style.transform="translateY("+(-30-34*smooth(0,0.15,p)).toFixed(1)+"px) scale("+(1-0.05*smooth(0,0.15,p)).toFixed(3)+")";
-titleEl.style.visibility=tOp<=0.01?"hidden":"visible";
-}
-for(var i=0;i<5;i++){
-var cap=caps[i];if(!cap)continue;
-var c=CAP_C[i];
-var op=smooth(c-0.055,c-0.018,p)*(1-smooth(c+0.018,c+0.055,p));
-cap.style.opacity=op.toFixed(3);
-cap.style.transform="translateY("+((1-smooth(c-0.055,c-0.018,p))*20).toFixed(1)+"px)";
-cap.style.visibility=op<=0.01?"hidden":"visible";
-}
-if(arrivalEl){
-var aOp=smooth(0.93,0.995,p);
-arrivalEl.style.opacity=aOp.toFixed(3);
-arrivalEl.style.transform="translateY(15vh) scale("+(0.96+0.04*aOp).toFixed(3)+")";
-arrivalEl.style.visibility=aOp<=0.01?"hidden":"visible";
-}
-if(hintEl){
-var hOp=1-smooth(0.015,0.055,p);
-hintEl.style.opacity=hOp.toFixed(3);
-hintEl.style.visibility=hOp<=0.01?"hidden":"visible";
-}
-if(fillEl)fillEl.style.transform="scaleX("+p.toFixed(4)+")";
-var st=0;
-if(p>=0.93)st=6;else for(var j=0;j<5;j++){if(Math.abs(p-CAP_C[j])<0.075)st=j+1;}
-if(st!==lastStage){
-lastStage=st;
-if(curEl)curEl.textContent=st===0?"启程":(st===6?"抵达":"0"+st);
-if(stageNameEl)stageNameEl.textContent=STAGE_NAMES[st];
-}
-}
-
-/* ---------- JOURNEY acts (SCENE 01-06): rendered HERE, inside the
-   one main loop, from the same chased journey progress the camera
-   uses — captions, dots, rail and flow steps can no longer drift
-   from the sky, on phone or desktop, in either scroll direction. */
-var jCaps=journeySec?journeySec.querySelectorAll(".jcap"):[];
-var jDots=journeySec?journeySec.querySelectorAll(".jdot"):[];
-var jFill=document.getElementById("jfill");
-var jCur=document.getElementById("jcur");
-var jName=document.getElementById("jname");
-var jHint=journeySec?journeySec.querySelector(".jhint"):null;
-var flowSteps=journeySec?journeySec.querySelectorAll(".flow-step"):[];
-var JNAMES=["THE COMPLEXITY","THE CONNECTION","THE INTELLIGENCE","THE ENGINEERING","THE EXECUTION","THE IMPACT"];
-var jActive=-1;
-function renderJourney(p){
-/* skip the DOM work while the stage is well off-screen */
-var sy=scrollNow();
-if(sy+GEO.vh*2<GEO.journeyTop||sy>GEO.journeyTop+GEO.journeyH+GEO.vh)return;
-var seg=1/6,i,cap,sp,op,prev;
-for(i=0;i<jCaps.length;i++){
-cap=jCaps[i];sp=p/seg-i;
-op=smooth(0,0.22,sp)*(1-smooth(0.8,1,sp));
-prev=parseFloat(cap.getAttribute("data-o")||"-1");
-if(Math.abs(op-prev)>0.004){
-cap.setAttribute("data-o",op.toFixed(3));
-cap.style.opacity=op.toFixed(3);
-cap.style.transform="translateY("+((1-op)*22).toFixed(1)+"px)";
-cap.style.visibility=op<=0.01?"hidden":"visible";
-cap.classList.toggle("on",op>0.55);
-}
-}
-var idx=Math.min(5,Math.floor(p*6));
-if(idx!==jActive){
-jActive=idx;
-if(jCur)jCur.textContent="0"+(idx+1);
-if(jName)jName.textContent=JNAMES[idx];
-for(i=0;i<jDots.length;i++)jDots[i].classList.toggle("on",i===idx);
-}
-if(jFill)jFill.style.transform="scaleX("+p.toFixed(4)+")";
-if(jHint)jHint.style.opacity=p<0.02?"1":"0";
-var wp=clamp01((p-2/6)/(1/6));
-var step=Math.min(4,Math.floor(wp*5.2));
-for(i=0;i<flowSteps.length;i++)flowSteps[i].classList.toggle("on",wp>0.02&&i<=step);
-}
-
-/* ---------- performance tiers ---------- */
-var TIER=(function(){
-var w=window.innerWidth||1200,cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4,small=w<760;
-if(small&&(cores<=4||mem<=2))return{far:1300,dust:240,band:420,pr:1};
-if(small||cores<=4)return{far:2200,dust:420,band:700,pr:1.5};
-return{far:3400,dust:650,band:1000,pr:1.75};
-})();
-
-/* ---------- Three.js scene ---------- */
-var gl=null;
-function initGL(){
-var renderer=new THREE.WebGLRenderer({canvas:glCanvas,antialias:true,alpha:true,powerPreference:"high-performance"});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,TIER.pr));
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setClearColor(0x000000,0);
-var scene=new THREE.Scene();
-var portrait=window.innerWidth<window.innerHeight;
-var camera=new THREE.PerspectiveCamera(portrait?70:55,window.innerWidth/Math.max(1,window.innerHeight),0.1,600);
-var baseFov=portrait?70:55;
-var STAR_POS=new THREE.Vector3(0,4,-235);
-
-function radialTex(size,stops){
-var c=document.createElement("canvas");c.width=c.height=size;
-var g=c.getContext("2d");
-var gr=g.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
-for(var i=0;i<stops.length;i++)gr.addColorStop(stops[i][0],stops[i][1]);
-g.fillStyle=gr;g.fillRect(0,0,size,size);
-return new THREE.CanvasTexture(c);
-}
-var softTex=radialTex(128,[[0,"rgba(255,255,255,1)"],[0.35,"rgba(255,255,255,.4)"],[1,"rgba(255,255,255,0)"]]);
-var coreTex=radialTex(256,[[0,"rgba(255,253,244,1)"],[0.18,"rgba(255,244,206,.95)"],[0.45,"rgba(246,214,140,.42)"],[1,"rgba(246,214,140,0)"]]);
-var haloTex=radialTex(256,[[0,"rgba(255,238,196,.85)"],[0.35,"rgba(226,192,110,.30)"],[0.7,"rgba(190,160,90,.10)"],[1,"rgba(190,160,90,0)"]]);
-/* nebula texture: several overlapping deep-blue blobs, irregular edge */
-var nebTex=(function(){
-var c=document.createElement("canvas");c.width=c.height=256;
-var g=c.getContext("2d");
-var blobs=[[128,128,120],[84,100,74],[176,150,82],[140,84,60],[96,168,66]];
-for(var i=0;i<blobs.length;i++){
-var b=blobs[i];
-var gr=g.createRadialGradient(b[0],b[1],0,b[0],b[1],b[2]);
-gr.addColorStop(0,"rgba(255,255,255,.55)");gr.addColorStop(1,"rgba(255,255,255,0)");
-g.fillStyle=gr;g.beginPath();g.arc(b[0],b[1],b[2],0,Math.PI*2);g.fill();
-}
-return new THREE.CanvasTexture(c);
-})();
-/* diffraction spikes for Chang Geng */
-var spikeTex=(function(){
-var c=document.createElement("canvas");c.width=c.height=512;
-var g=c.getContext("2d"),cx=256,cy=256;
-function spike(len,wid,horiz,diag){
-var gr=horiz?g.createLinearGradient(cx-len,cy,cx+len,cy):g.createLinearGradient(cx,cy-len,cx,cy+len);
-if(diag){gr=g.createLinearGradient(cx-len*.7,cy-len*.7,cx+len*.7,cy+len*.7);}
-gr.addColorStop(0,"rgba(255,240,200,0)");gr.addColorStop(.5,"rgba(255,246,218,.95)");gr.addColorStop(1,"rgba(255,240,200,0)");
-g.strokeStyle=gr;g.lineWidth=wid;g.beginPath();
-if(diag){g.moveTo(cx-len*.7,cy-len*.7);g.lineTo(cx+len*.7,cy+len*.7);}
-else if(horiz){g.moveTo(cx-len,cy);g.lineTo(cx+len,cy);}
-else{g.moveTo(cx,cy-len);g.lineTo(cx,cy+len);}
-g.stroke();
-}
-spike(250,2.6,true,false);spike(205,2.2,false,false);spike(120,1.4,false,true);
-return new THREE.CanvasTexture(c);
-})();
-
-/* star points with per-star size / colour / alpha / twinkle phase */
-function starMaterial(extraOpacity){
-return new THREE.ShaderMaterial({
-uniforms:{uTime:{value:0},uScale:{value:800},uOpacity:{value:extraOpacity}},
-vertexShader:[
-"attribute float aSize;","attribute vec3 aColor;","attribute float aAlpha;","attribute float aPhase;",
-"uniform float uTime;","uniform float uScale;",
-"varying vec3 vColor;","varying float vAlpha;",
-"void main(){",
-"vColor=aColor;",
-"vec4 mv=modelViewMatrix*vec4(position,1.0);",
-"float tw=0.84+0.16*sin(uTime*0.6+aPhase);",
-"vAlpha=aAlpha*tw;",
-"float ps=aSize*uScale/max(1.0,-mv.z);",
-"gl_PointSize=min(ps,110.0);",
-"gl_Position=projectionMatrix*mv;",
-"}"
-].join("\n"),
-fragmentShader:[
-"uniform float uOpacity;","varying vec3 vColor;","varying float vAlpha;",
-"void main(){",
-"vec2 uv=gl_PointCoord-0.5;",
-"float d=length(uv);",
-"float a=smoothstep(0.5,0.06,d)*vAlpha*uOpacity;",
-"gl_FragColor=vec4(vColor,a);",
-"}"
-].join("\n"),
-transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
-});
-}
-function buildStars(count,gen){
-var pos=new Float32Array(count*3),size=new Float32Array(count),col=new Float32Array(count*3),alp=new Float32Array(count),pha=new Float32Array(count);
-var palette=[[0.93,0.95,1.0],[0.93,0.95,1.0],[0.68,0.79,1.0],[0.85,0.89,0.97],[1.0,0.86,0.58]];
-for(var i=0;i<count;i++){
-var s=gen(i);
-pos[i*3]=s[0];pos[i*3+1]=s[1];pos[i*3+2]=s[2];
-size[i]=s[3];alp[i]=s[4];
-var cc=palette[Math.floor(Math.random()*palette.length)];
-col[i*3]=cc[0];col[i*3+1]=cc[1];col[i*3+2]=cc[2];
-pha[i]=Math.random()*6.283;
-}
-var geo=new THREE.BufferGeometry();
-geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
-geo.setAttribute("aSize",new THREE.BufferAttribute(size,1));
-geo.setAttribute("aColor",new THREE.BufferAttribute(col,3));
-geo.setAttribute("aAlpha",new THREE.BufferAttribute(alp,1));
-geo.setAttribute("aPhase",new THREE.BufferAttribute(pha,1));
-return geo;
-}
-function R(a,b){return a+Math.random()*(b-a);}
-/* far field: thousands of stars filling a deep volume */
-var farMat=starMaterial(1);
-var farGeo=buildStars(TIER.far,function(){
-var bandBias=Math.random()<0.3;
-var x=R(-95,95),y=bandBias?R(-14,26)+x*0.18:R(-58,58),z=R(-262,14);
-var big=Math.pow(Math.random(),2.2);
-return[x,y,z,0.16+0.4*big,0.3+0.65*Math.pow(Math.random(),1.5)];
-});
-scene.add(new THREE.Points(farGeo,farMat));
-/* milky band: extra density along a diagonal sheet */
-var bandMat=starMaterial(0.8);
-var bandGeo=buildStars(TIER.band,function(){
-var x=R(-100,100);
-return[x,x*0.18+R(-11,11),R(-250,-10),0.13+0.22*Math.random(),0.22+0.4*Math.random()];
-});
-scene.add(new THREE.Points(bandGeo,bandMat));
-/* near-field dust: larger, softer motes concentrated around the flight
-   corridor — these are the stars that stream past the camera edges */
-var dustMat=starMaterial(0.55);
-var dustGeo=buildStars(TIER.dust,function(){
-var x=(Math.random()+Math.random()+Math.random()-1.5)*30;
-var y=(Math.random()+Math.random()+Math.random()-1.5)*22+4;
-return[x,y,R(-245,16),0.55+0.8*Math.random(),0.18+0.34*Math.random()];
-});
-scene.add(new THREE.Points(dustGeo,dustMat));
-
-/* constellations: real points in the volume, joined by thin lines */
-(function(){
-var linePos=[],starPos=[];
-for(var c=0;c<7;c++){
-var cx=R(-85,85);if(Math.abs(cx)<16)cx=cx<0?-26:26;
-var cy=R(-38,44),cz=R(-215,-30);
-var px=cx,py=cy,pz=cz,n=5+Math.floor(Math.random()*3),qx=0,qy=0,qz=0;
-for(var i=0;i<n;i++){
-starPos.push(px,py,pz);
-if(i>0)linePos.push(qx,qy,qz,px,py,pz);
-qx=px;qy=py;qz=pz;
-px+=R(-9,9);py+=R(-7,7);pz+=R(-7,7);
-}
-}
-var lg=new THREE.BufferGeometry();
-lg.setAttribute("position",new THREE.BufferAttribute(new Float32Array(linePos),3));
-scene.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x7ea2e0,transparent:true,opacity:0.30})));
-var sg=new THREE.BufferGeometry();
-sg.setAttribute("position",new THREE.BufferAttribute(new Float32Array(starPos),3));
-scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfe0ff,size:1.9,map:softTex,transparent:true,opacity:0.9,sizeAttenuation:true,depthWrite:false,blending:THREE.AdditiveBlending})));
-})();
-
-/* restrained blue nebulas, deep in the volume */
-var nebCols=[0x2c4a9e,0x3a5bb5,0x24377e,0x3350a0,0x2a4390];
-for(var ni=0;ni<5;ni++){
-var nsp=new THREE.Sprite(new THREE.SpriteMaterial({map:nebTex,color:nebCols[ni],transparent:true,opacity:0.10+Math.random()*0.05,depthWrite:false}));
-nsp.position.set(R(-95,95),R(-48,52),R(-255,-175));
-var nsc=R(150,280);nsp.scale.set(nsc,nsc*0.72,1);
-scene.add(nsp);
-}
-
-/* Chang Geng: independent layered sprite group at the depth end */
-var cgGroup=new THREE.Group();
-cgGroup.position.copy(STAR_POS);
-function addSprite(tex,color,scale,opacity){
-var m=new THREE.SpriteMaterial({map:tex,color:color,transparent:true,opacity:opacity,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending});
-var sp=new THREE.Sprite(m);sp.scale.set(scale,scale,1);sp.renderOrder=3;cgGroup.add(sp);return m;
-}
-var haloMat=addSprite(haloTex,0xf2d492,74,0.5);
-var glowMat=addSprite(coreTex,0xffeec2,52,0.5);
-var spikeMat=addSprite(spikeTex,0xfff2cf,84,0.55);
-/* Chang Geng's body: a real sphere, not a flat glow sprite. Limb
-   darkening plus a soft directional terminator give it volume;
-   animated granulation noise gives the surface a fine shimmer.
-   Radius 17 at the start distance reads ~13% of screen height for
-   the disc and ~19% including the inner glow — a true subject. */
-var starUniforms={uTime:{value:0}};
-var starMesh=new THREE.Mesh(
-new THREE.SphereGeometry(17,64,40),
-new THREE.ShaderMaterial({
-uniforms:starUniforms,
-vertexShader:[
-"varying vec3 vN;","varying vec3 vWp;","varying vec3 vLp;",
-"void main(){",
-"vN=normalize(mat3(modelMatrix)*normal);",
-"vec4 wp=modelMatrix*vec4(position,1.0);",
-"vWp=wp.xyz;","vLp=position;",
-"gl_Position=projectionMatrix*viewMatrix*wp;",
-"}"
-].join("\n"),
-fragmentShader:[
-"uniform float uTime;",
-"varying vec3 vN;","varying vec3 vWp;","varying vec3 vLp;",
-"float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}",
-"float noise(vec3 p){",
-"vec3 i=floor(p);","vec3 f=fract(p);","f=f*f*(3.0-2.0*f);",
-"return mix(mix(mix(hash(i),hash(i+vec3(1.0,0.0,0.0)),f.x),mix(hash(i+vec3(0.0,1.0,0.0)),hash(i+vec3(1.0,1.0,0.0)),f.x),f.y),mix(mix(hash(i+vec3(0.0,0.0,1.0)),hash(i+vec3(1.0,0.0,1.0)),f.x),mix(hash(i+vec3(0.0,1.0,1.0)),hash(i+vec3(1.0,1.0,1.0)),f.x),f.y),f.z);",
-"}",
-"void main(){",
-"vec3 N=normalize(vN);",
-"vec3 V=normalize(cameraPosition-vWp);",
-"float ndv=clamp(dot(N,V),0.0,1.0);",
-"float gran=noise(vLp*0.55+vec3(0.0,uTime*0.015,0.0))*0.6+noise(vLp*1.6-vec3(uTime*0.01))*0.4;",
-"float limb=pow(ndv,0.5);",
-"vec3 L=normalize(vec3(0.35,0.45,0.82));",
-"float term=0.80+0.34*clamp(dot(N,L),0.0,1.0);",
-"vec3 col=mix(vec3(0.82,0.48,0.15),vec3(1.0,0.78,0.42),smoothstep(0.05,0.55,limb));",
-"col=mix(col,vec3(1.0,0.97,0.88),smoothstep(0.55,0.97,limb));",
-"col*=0.76+0.48*gran;",
-"col*=term;",
-"col+=vec3(1.0,0.92,0.68)*pow(clamp(dot(N,L)*0.5+0.5,0.0,1.0),3.0)*0.20*limb;",
-"col+=vec3(1.0,0.75,0.38)*pow(1.0-ndv,2.6)*1.0;",
-"gl_FragColor=vec4(col*1.12,1.0);",
-"}"
-].join("\n")
-}));
-cgGroup.add(starMesh);
-/* portrait screens run a wider FOV, which shrinks the star on screen;
-   scale the whole star group up so the initial framing matches */
-function fitStar(){var s=portrait?1.5:1;cgGroup.scale.set(s,s,1);}
-fitStar();
-scene.add(cgGroup);
-
-function setScale(){
-var h=renderer.domElement.height;
-var v=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-farMat.uniforms.uScale.value=h/v;bandMat.uniforms.uScale.value=h/v;dustMat.uniforms.uScale.value=h/v;
-}
-setScale();
-
-function render(p,t){
-farMat.uniforms.uTime.value=t;bandMat.uniforms.uTime.value=t;dustMat.uniforms.uTime.value=t;
-/* ONE continuous flight across the cosmos section. Camera
-   distance to Chang Geng is a strict function of the cosmos local
-   progress p (passed in by the single scheduler): scroll x ->
-   distance x; stop scrolling and the camera rests exactly there;
-   scroll up and it retreats along the same path. Distance reaches
-   its minimum exactly at p=1 — the arrival moment — and stays
-   there through the manifesto and the six JOURNEY acts, the
-   arrived star holding as their backdrop.
-   The distance curve keeps a near-constant RELATIVE growth rate, so
-   the star swells steadily for the whole flight.
-   A gentle lateral drift fades out as we close in; the look-at
-   target sits below the star by a distance-scaled offset (steepening
-   slightly late in the flight), holding the star steady in the
-   upper centre — never jumping, never leaving the frame. */
-var d=265*Math.pow(46/265,Math.pow(p,0.88));
-var drift=Math.min(1,d/130);
-var kk=0.19+0.13*smooth(0.45,0.78,p);
-camera.position.set(Math.sin(p*Math.PI)*2.2*drift,Math.sin(p*Math.PI*0.6)*1.0*drift,STAR_POS.z+d);
-camera.lookAt(0,STAR_POS.y-kk*d,STAR_POS.z);
-/* late in the flight the lens tightens a few degrees — a slow
-   cinematic compression as Chang Geng fills the frame; the point
-   scale follows the fov so star sizes stay truthful */
-var fovT=baseFov-4.5*smooth(0.55,1,p);
-if(Math.abs(camera.fov-fovT)>0.02){camera.fov=fovT;camera.updateProjectionMatrix();setScale();}
-starUniforms.uTime.value=t;
-starMesh.rotation.y=t*0.008+p*0.9;
-/* the halo blooms as the camera closes in (scroll-driven) */
-haloMat.opacity=0.5+0.34*smooth(0.55,1,p);
-glowMat.opacity=0.5+0.32*smooth(0.55,1,p);
-spikeMat.opacity=0.55+0.3*smooth(0.6,1,p);
-spikeMat.rotation=p*0.45;
-renderer.render(scene,camera);
-}
-function resize(){
-portrait=window.innerWidth<window.innerHeight;
-baseFov=portrait?70:55;
-camera.fov=baseFov;
-camera.aspect=window.innerWidth/Math.max(1,window.innerHeight);
-camera.updateProjectionMatrix();
-renderer.setSize(window.innerWidth,window.innerHeight);
-fitStar();
-setScale();
-}
-var prSteps=[TIER.pr,1.25,1.1,1],prIdx=0;
-function degrade(){
-if(prIdx<prSteps.length-1){prIdx++;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,prSteps[prIdx]));renderer.setSize(window.innerWidth,window.innerHeight);setScale();}
-}
-return{render:render,resize:resize,degrade:degrade};
-}
-
-/* ---------- boot: reduced motion gets the static sky, no pin ---------- */
-if(reduceMotion){
-section.classList.add("reduced");
-refreshGeometry();
-updateTexts(0);
-/* no flight and no WebGL under reduced motion: the static fallback
-   sky stays, every line of text is readable in flow, and the cosmos
-   rail still tracks the real scroll position on scroll events —
-   the fixed sky must also still dissolve after the narrative so
-   the later chapters stay solid */
-var rf=function(){
-var ns=narrativeState();
-applyFade(ns.fade);
-updateTexts(progress());
-};
-rf();
-window.addEventListener("scroll",rf,{passive:true});
-window.addEventListener("resize",function(){refreshGeometry();rf();});
-window.addEventListener("load",function(){refreshGeometry();rf();});
-return;
-}
-var glReady=false;
-function tryInit(){
-if(gl||!window.THREE||!window.WebGLRenderingContext)return;
-try{gl=initGL();}catch(e){gl=null;}
-if(gl){
-glReady=true;
-skyFixed.classList.add("gl-on");
-setTimeout(function(){if(fbCanvas)fbCanvas.style.display="none";},1300);
-}
-}
-function loadThree(){
-if(window.THREE){tryInit();return;}
-var s=document.createElement("script");
-s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-s.async=true;s.onload=tryInit;
-s.onerror=function(){gl=null;};
-document.head.appendChild(s);
-}
-if(window.requestIdleCallback)requestIdleCallback(loadThree,{timeout:800});
-else setTimeout(loadThree,60);
-setTimeout(function(){if(!glReady)skyFixed.classList.add("fallback");},5000);
-
-var rzT=0;
-window.addEventListener("resize",function(){
-clearTimeout(rzT);
-rzT=setTimeout(function(){refreshGeometry();paintFallback();if(gl)gl.resize();},200);
-},{passive:true});
-window.addEventListener("load",refreshGeometry);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refreshGeometry);
-
-/* ---------- THE one animation scheduler (V2.2) ----------
-   A single requestAnimationFrame loop drives everything: it reads
-   the scroll position once, chases the three timeline locals with
-   ONE time constant, and updates camera, star, cosmos overlays,
-   JOURNEY captions and both progress rails in the same frame.
-   When the scroll rests, every chased value snaps exactly onto its
-   target and stays there — nothing drifts. Scrolling up retraces
-   the same functions, so every state restores exactly in reverse.
-   The camera is a strict function of the cosmos local c: distance
-   reaches its minimum at c=1, the same frame the arrival overlay
-   (window 0.93–0.995 of c) completes — arrival text and camera
-   arrival are the same moment by construction. Past c=1 (the
-   manifesto and the six acts) c stays clamped at 1: the arrived
-   star holds as the backdrop while the acts play over it.
-   The sky fade is a direct function of scroll position — no
-   chase — so the dissolve into the solid chapters never lags. */
-var curC=-1,curN=-1,curJ=-1,lastNow=0,frameN=0,frameMs=16,prevNow=0;
-var lastTC=-1,lastTJ=-1;
-function chase(cur,target,dt){
-if(cur<0)return target;
-cur+=(target-cur)*(1-Math.exp(-18*dt));
-if(Math.abs(target-cur)<0.0004)cur=target;
-return cur;
-}
-var rafId=0,loopRunning=false;
-function loop(now){
-if(!loopRunning)return;
-rafId=requestAnimationFrame(loop);
-var dt=Math.min(0.05,Math.max(0.001,(now-lastNow)/1000||0.016));
-lastNow=now;
-var ns=narrativeState();
-applyFade(ns.fade);
-curC=chase(curC,progress(),dt);
-curN=chase(curN,ns.p,dt);
-curJ=chase(curJ,journeyProgress(),dt);
-window.__cgState={cosmos:curC,narrative:curN,journey:curJ};
-/* DOM writes only while a value is actually moving */
-if(lastTC<0||Math.abs(curC-lastTC)>0.0003){updateTexts(curC);lastTC=curC;}
-if(lastTJ<0||Math.abs(curJ-lastTJ)>0.0003){renderJourney(curJ);lastTJ=curJ;}
-if(gl&&ns.fade>0.003){
-frameN++;
-try{gl.render(curC,now/1000);}catch(e){gl=null;skyFixed.classList.remove("gl-on");skyFixed.classList.add("fallback");if(fbCanvas)fbCanvas.style.display="";}
-frameMs=frameMs*0.95+(now-(prevNow||now))*0.05;prevNow=now;
-if(frameN%150===0&&frameMs>30&&gl&&gl.degrade)gl.degrade();
-}
-}
-function startLoop(){
-if(loopRunning)return;
-loopRunning=true;lastNow=0;prevNow=0;
-rafId=requestAnimationFrame(loop);
-}
-function stopLoop(){
-loopRunning=false;
-cancelAnimationFrame(rafId);
-}
-/* one lifecycle: hidden tab, pagehide and bfcache restore all go
-   through the same start/stop guard, so no path can ever leave
-   two loops running or none */
-document.addEventListener("visibilitychange",function(){if(document.hidden)stopLoop();else startLoop();});
-window.addEventListener("pagehide",stopLoop);
-window.addEventListener("pageshow",startLoop);
-refreshGeometry();
-startLoop();
-})();
-
 </script>
 </body>
 </html>
